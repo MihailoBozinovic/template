@@ -38,6 +38,7 @@ upisuje izbor u `salon.js`.
 |---|---|
 | `npm run dev` | razvojni server sa birač tema |
 | `npm run slike` | originalne fotografije iz `slike-izvor/` → 4K WebP + manje verzije u `public/slike/` |
+| `npm run dovuci` | dovlači fotografije koje predlošci traže a nema ih — Wikimedia Commons, samo CC0 i javno vlasništvo; piše u `slike-izvor/` i nigde drugde |
 | `npm run provera` | kaže šta je u `salon.js` ostalo demo ili nepopunjeno (prekida ako ima grešaka) |
 | `npm run build` | gotov sajt u `dist/` (provera → build → prerender svih stranica na svim jezicima) |
 | `npm run preview` | lokalni pregled `dist/` na http://localhost:4173 |

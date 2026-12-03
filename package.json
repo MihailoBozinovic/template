@@ -10,6 +10,7 @@
     "preview": "vite preview --port 4173",
     "provera": "node scripts/provera.mjs",
     "slike": "node scripts/slike.mjs",
+    "dovuci": "node scripts/dovuci-slike.mjs",
     "objava:demo": "node scripts/objava-vps.mjs --host nomi-demo --putanja htdocs/demo.nomi.rs --domen https://demo.nomi.rs"
   },
   "dependencies": {
