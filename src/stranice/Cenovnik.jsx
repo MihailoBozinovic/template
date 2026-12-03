@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Clock } from 'lucide-react';
 import { useSajt } from '../kontekst/Sajt.jsx';
 import { cena, trajanje } from '../lib/format.js';
+import { cenaJeOd, cenaZa, opcijeVozila, trajanjeZa } from '../lib/cene.js';
+import IzborVozila, { procitajVozilo } from '../components/IzborVozila.jsx';
 import { Kontejner, Pojava, Sekcija, cx } from '../components/primitivi.jsx';
 import ZaglavljeStranice from '../components/ZaglavljeStranice.jsx';
 import { useZakaziLink } from '../components/Header.jsx';
@@ -15,6 +17,9 @@ const pripada = (za, filter) => filter === 'svi' || !za?.length || za.includes(f
 export default function Cenovnik() {
     const { salon, t, tx, jezik, p } = useSajt();
     const [filter, setFilter] = useState('svi');
+    // Kod delatnosti bez cena po vozilu ovo ostaje null i birač se ne iscrtava.
+    const [vozilo, setVozilo] = useState(procitajVozilo);
+    const imaVozila = opcijeVozila(salon).length > 0;
     const zakazi = useZakaziLink();
     const linkUsluge = (u) => (zakazi.to ? `${p('zakazivanje')}?usluga=${u.id}` : null);
 
@@ -36,6 +41,12 @@ export default function Cenovnik() {
                             {FILTERI.filter((f) => f === 'svi' || grupe.has(f)).map((f) => (
                                 <button key={f} type="button" className="cip" aria-pressed={filter === f} onClick={() => setFilter(f)}>{t.cenovnik[f]}</button>
                             ))}
+                            <span className="mx-2 h-5 w-px shrink-0 bg-ink/20" aria-hidden="true" />
+                        </>
+                    )}
+                    {imaVozila && (
+                        <>
+                            <IzborVozila vozilo={vozilo} onIzbor={setVozilo} className="flex-nowrap whitespace-nowrap" />
                             <span className="mx-2 h-5 w-px shrink-0 bg-ink/20" aria-hidden="true" />
                         </>
                     )}
@@ -64,12 +75,12 @@ export default function Cenovnik() {
                                             <div>
                                                 <h3 className="m-0 text-lg font-medium" style={{ fontFamily: 'var(--font-tekst)' }}>{tx(u.naziv)}</h3>
                                                 {u.opis && <p className="m-0 mt-1 text-sm leading-relaxed opacity-70">{tx(u.opis)}</p>}
-                                                <p className="nadnaslov m-0 mt-3 inline-flex items-center gap-1.5 opacity-70"><Clock size={13} aria-hidden="true" /> {trajanje(u.trajanje, jezik)}</p>
+                                                <p className="nadnaslov m-0 mt-3 inline-flex items-center gap-1.5 opacity-70"><Clock size={13} aria-hidden="true" /> {trajanje(trajanjeZa(u, vozilo), jezik)}</p>
                                             </div>
                                             <div className="flex flex-col items-end justify-between gap-3 text-right">
                                                 <p className="m-0 whitespace-nowrap text-lg tabular-nums">
-                                                    {u.cenaOd && <span className="mr-1 text-sm opacity-70">{t.opste.od}</span>}
-                                                    {cena(u.cena, jezik)}
+                                                    {cenaJeOd(u, vozilo) && <span className="mr-1 text-sm opacity-70">{t.opste.od}</span>}
+                                                    {cena(cenaZa(u, vozilo), jezik)}
                                                 </p>
                                                 {l ? (
                                                     <Link to={l} className={cx('cip !py-1.5')}>{t.cenovnik.zakazi}</Link>

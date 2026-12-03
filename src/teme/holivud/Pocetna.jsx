@@ -7,6 +7,7 @@
  * Paneli od ivice do ivice dele tanki šavovi papira (16 / 32 px).
  */
 import React from 'react';
+import { najnizaUKategoriji } from '../../lib/cene.js';
 import { Link } from 'react-router-dom';
 import { Gift, Heart, MapPin, Scissors } from 'lucide-react';
 import { useSajt } from '../../kontekst/Sajt.jsx';
@@ -18,7 +19,7 @@ import { useTekstovi } from './tekstovi.js';
 import { LogoBrenda } from '../../components/delovi.jsx';
 import { brendoviSalona } from '../../lib/brendovi.js';
 
-const najnizaCena = (k) => Math.min(...k.usluge.map((u) => u.cena));
+const najnizaCena = najnizaUKategoriji;
 const slikaIz = (...kandidati) => kandidati.find(Boolean) ?? '';
 
 /* ── Hero: jedna fotografija, tekst dole desno, jedno belo dugme ─────── */

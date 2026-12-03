@@ -4,7 +4,7 @@ export default {
         pocetna: 'Главная', cenovnik: 'Услуги и цены', tim: 'Команда', galerija: 'Галерея', oNama: 'О нас',
         kontakt: 'Контакты', pitanja: 'Вопросы', zakazi: 'Записаться', meni: 'Меню', zatvori: 'Закрыть меню', jezik: 'Язык',
     },
-    opste: {
+    opste: { vozilo: 'Автомобиль',
         noviProzor: 'откроется в новом окне',
         preskoci: 'Перейти к содержимому', od: 'от', min: 'мин', valuta: 'RSD', saznajVise: 'Подробнее', pogledajSve: 'Смотреть все',
         zatvori: 'Закрыть', nazad: 'Назад', dalje: 'Далее', pozovite: 'Позвонить', pisite: 'Написать нам', whatsapp: 'WhatsApp', viber: 'Viber',
@@ -34,7 +34,7 @@ export default {
         ],
         statusNaslov: 'Часы работы',
     },
-    cenovnik: {
+    cenovnik: { sviVozila: 'Все автомобили', zaVozilo: 'Цены для',
         nadnaslov: 'Прайс-лист', naslov: 'Услуги и цены', uvod: 'Цены указаны в сербских динарах (RSD). Для услуг с пометкой «от» точная цена согласуется на консультации, до начала работы.',
         zaKoga: 'Для кого?', svi: 'Все', zene: 'Женщины', muskarci: 'Мужчины', deca: 'Дети', zakazi: 'Записаться',
         pdvDa: 'Цены включают НДС.', pdvNe: 'Салон не является плательщиком НДС.', prazno: 'Для этого выбора услуг нет.',

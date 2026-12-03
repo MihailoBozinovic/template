@@ -24,6 +24,11 @@ import kozmetika from './kozmetika.js';
 import nokti from './nokti.js';
 import lepota from './lepota.js';
 import pilates from './pilates.js';
+import perionica from './perionica.js';
+import detailing from './detailing.js';
+import tehnicki from './tehnicki.js';
+import vulkanizer from './vulkanizer.js';
+import autoServis from './servis.js';
 
 export const DELATNOSTI = {
     frizer: {
@@ -96,6 +101,69 @@ export const DELATNOSTI = {
         schema: 'SportsActivityLocation',
         sifraDelatnosti: '9313',
         predlozak: pilates,
+    },
+
+    /*
+     * AUTO-USLUGE
+     *
+     * Kod njih cena i trajanje zavise od veličine vozila, pa predlošci nose
+     * `izborVozila` i cenu kao objekat ({ mali: 1300, suv: 1800 }). Sve ostalo
+     * je isti sistem — radno mesto je boks umesto stolice.
+     */
+    perionica: {
+        naziv: { sr: 'Perionica', en: 'Car wash', ru: 'Автомойка' },
+        opis: {
+            sr: 'Ručno pranje, enterijer i zaštita laka',
+            en: 'Hand wash, interior and paint protection',
+            ru: 'Ручная мойка, салон и защита лака',
+        },
+        schema: 'AutoWash',
+        sifraDelatnosti: '4520',
+        predlozak: perionica,
+    },
+    detailing: {
+        naziv: { sr: 'Detailing studio', en: 'Detailing studio', ru: 'Детейлинг-студия' },
+        opis: {
+            sr: 'Korekcija laka, keramika, PPF folija',
+            en: 'Paint correction, ceramic coating, PPF',
+            ru: 'Полировка, керамика, плёнка PPF',
+        },
+        schema: 'AutoBodyShop',
+        sifraDelatnosti: '4520',
+        predlozak: detailing,
+    },
+    tehnicki: {
+        naziv: { sr: 'Tehnički pregled', en: 'Vehicle inspection', ru: 'Техосмотр' },
+        opis: {
+            sr: 'Tehnički pregled i registracija vozila',
+            en: 'Inspection and vehicle registration',
+            ru: 'Техосмотр и регистрация',
+        },
+        schema: 'AutomotiveBusiness',
+        sifraDelatnosti: '7120',
+        predlozak: tehnicki,
+    },
+    vulkanizer: {
+        naziv: { sr: 'Vulkanizer', en: 'Tyre shop', ru: 'Шиномонтаж' },
+        opis: {
+            sr: 'Gume, balansiranje, geometrija, hotel za gume',
+            en: 'Tyres, balancing, alignment, tyre hotel',
+            ru: 'Шины, балансировка, развал-схождение',
+        },
+        schema: 'TireShop',
+        sifraDelatnosti: '4520',
+        predlozak: vulkanizer,
+    },
+    autoServis: {
+        naziv: { sr: 'Auto servis', en: 'Car service', ru: 'Автосервис' },
+        opis: {
+            sr: 'Održavanje, dijagnostika, kočnice, klima',
+            en: 'Maintenance, diagnostics, brakes, air-con',
+            ru: 'Обслуживание, диагностика, тормоза',
+        },
+        schema: 'AutoRepair',
+        sifraDelatnosti: '4520',
+        predlozak: autoServis,
     },
 };
 

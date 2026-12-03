@@ -21,8 +21,8 @@ import { DELATNOSTI, PODRAZUMEVANA_DELATNOST } from './delatnosti/index.js';
 export { DELATNOSTI };
 
 /** Polja koja pripadaju delatnosti (pri pregledu druge ne važe izmene iz salon.js). */
-const SADRZAJ = ['naziv', 'kratkiNaziv', 'slogan', 'opis', 'kategorije', 'galerija', 'pocetna', 'oNama', 'recenzije', 'brendovi', 'poklonVaucer', 'pitanja', 'placanje'];
-const PO_POLJIMA = ['pocetna', 'oNama', 'zakazivanje', 'recenzije', 'poklonVaucer'];
+const SADRZAJ = ['naziv', 'kratkiNaziv', 'slogan', 'opis', 'izborVozila', 'kategorije', 'galerija', 'pocetna', 'oNama', 'recenzije', 'brendovi', 'poklonVaucer', 'pitanja', 'placanje'];
+const PO_POLJIMA = ['pocetna', 'oNama', 'zakazivanje', 'recenzije', 'poklonVaucer', 'izborVozila'];
 
 const jeObjekat = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
@@ -57,8 +57,31 @@ export const sastaviSalon = (delatnost = podesavanja.delatnost) => {
     rez.delatnost = id;
     rez.delatnostInfo = { naziv: d.naziv, opis: d.opis, schema: d.schema };
     rez.firma = { ...rez.firma, sifraDelatnosti: rez.firma?.sifraDelatnosti || d.sifraDelatnosti };
-    rez.kategorije = (rez.kategorije ?? []).map((k) => ({ ...k, usluge: k.usluge ?? [] }));
+    rez.kategorije = (rez.kategorije ?? []).map(normalizujKategoriju);
     return rez;
+};
+
+/*
+ * Dva predloška, dva oblika opisa kategorije.
+ *
+ * Saloni su pisani sa jednim opisom (`opis: { sr, en }`), a auto-usluge sa
+ * kratkom rečenicom (`kratko`) i NIZOM pasusa (`opis: [{ sr, en }, …]`).
+ * Komponente prikazuju jedan red, pa bi niz objekata završio direktno u
+ * React-u — što je tačno greška koja je oborila prvi build auto delatnosti:
+ * „Objects are not valid as a React child (found: object with keys {sr, en})”.
+ *
+ * Normalizuje se ovde, na jednom mestu, i bez gubitka sadržaja: `opis` je
+ * uvek jedan tekst za prikaz u redu, a puni niz pasusa ostaje u `opisi` za
+ * komponentu koja ga bude htela.
+ */
+const normalizujKategoriju = (k) => {
+    const nizOpisa = Array.isArray(k.opis) ? k.opis : null;
+    return {
+        ...k,
+        usluge: k.usluge ?? [],
+        opis: k.kratko ?? (nizOpisa ? nizOpisa[0] : k.opis),
+        ...(nizOpisa ? { opisi: nizOpisa } : {}),
+    };
 };
 
 /** Podaci sajta sa delatnošću iz salon.js — ono što ide u gotov sajt. */

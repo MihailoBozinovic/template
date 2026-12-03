@@ -6,6 +6,7 @@
 import { salon } from '../config/sajt.js';
 import { SVI_JEZICI, putanja, tx, RUTE } from '../i18n/jezici.js';
 import { recnik } from '../i18n/index.js';
+import { najnizaCena, zavisiOdVozila } from './cene.js';
 import { DANI_PO_INDEKSU } from './vreme.js';
 import { sveUsluge } from './zakazivanje.js';
 import { DOMEN, apsolutno } from './baza.js';
@@ -52,7 +53,7 @@ const schemaPreduzeca = (jezik) => {
     const specijalni = (salon.neradniDani ?? []).map((n) => ({
         '@type': 'OpeningHoursSpecification', validFrom: n.datum, validThrough: n.datum, opens: '00:00', closes: '00:00',
     }));
-    const cene = sveUsluge(salon).map((u) => u.cena).filter(Boolean);
+    const cene = sveUsluge(salon).map(najnizaCena).filter(Boolean);
     return {
         // Tip preduzeća za Google dolazi iz delatnosti (src/config/delatnosti/),
         // ranije iz `salon.tip`. Nova delatnost donosi svoj `schema` i ovde se
@@ -92,9 +93,10 @@ const katalog = (jezik) => ({
         name: tx(k.naziv, jezik),
         itemListElement: k.usluge.map((u) => ({
             '@type': 'Offer',
-            price: u.cena,
+            price: najnizaCena(u),
             priceCurrency: 'RSD',
-            ...(u.cenaOd ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: u.cena, priceCurrency: 'RSD' } } : {}),
+            // Cena koja zavisi od vozila je uvek „od”, isto kao `cenaOd`.
+            ...(u.cenaOd || zavisiOdVozila(u) ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: najnizaCena(u), priceCurrency: 'RSD' } } : {}),
             itemOffered: { '@type': 'Service', name: tx(u.naziv, jezik), description: tx(u.opis, jezik) || undefined },
         })),
     })),

@@ -11,6 +11,7 @@
  *    ga ne diže) — to pokriva vraćeni nacrt, uslugu koju frizer više ne radi i
  *    termin koji je ispao iz mreže.
  */
+import { cenaJeOd, cenaZa, minutaTermina, trajanjeZa } from './cene.js';
 
 export const KORACI = ['usluga', 'stilista', 'termin', 'podaci', 'potvrda'];
 
@@ -52,9 +53,27 @@ export const vazeciStilista = (id, stilisti) => {
     return stilisti.some((s) => s.id === id) ? id : null;
 };
 
-export const ukupnoTrajanje = (izabrane) => izabrane.reduce((a, u) => a + (u.trajanje || 0), 0);
-export const ukupnaCena = (izabrane) => izabrane.reduce((a, u) => a + (u.cena || 0), 0);
-export const imaCenuOd = (izabrane) => izabrane.some((u) => u.cenaOd);
+/*
+ * Zbirovi za izabrane usluge. `vozilo` je opciono — kod delatnosti koje ne
+ * naplaćuju po vozilu cena i trajanje su obični brojevi i prolaze nepromenjeni.
+ */
+/*
+ * Koliko termin zauzima u kalendaru.
+ *
+ * Kod auto-usluga vozilo ponekad ostaje danima (keramika, PPF folija, veliki
+ * servis). Takav termin NIJE pet dana u mreži — to bi bio termin koji ne staje
+ * ni u jedan radni dan, pa usluga ne bi mogla da se zakaže. Termin je tada
+ * samo prijem vozila (`zakazivanje.prijemMinuta`), a koliko traje posao piše
+ * na usluzi.
+ *
+ * `salon` je opcioni: bez njega se računa čisto trajanje rada, što je tačno
+ * za sve delatnosti koje nemaju višednevne usluge.
+ */
+export const ukupnoTrajanje = (izabrane, vozilo, salon) => izabrane.reduce(
+    (a, u) => a + ((salon ? minutaTermina(u, vozilo, salon) : trajanjeZa(u, vozilo)) || 0), 0,
+);
+export const ukupnaCena = (izabrane, vozilo) => izabrane.reduce((a, u) => a + (cenaZa(u, vozilo) || 0), 0);
+export const imaCenuOd = (izabrane, vozilo) => izabrane.some((u) => cenaJeOd(u, vozilo));
 
 /* ── Provera podataka ───────────────────────────────────────────────────── */
 

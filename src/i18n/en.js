@@ -4,7 +4,7 @@ export default {
         pocetna: 'Home', cenovnik: 'Services & prices', tim: 'Team', galerija: 'Gallery', oNama: 'About',
         kontakt: 'Contact', pitanja: 'FAQ', zakazi: 'Book now', meni: 'Menu', zatvori: 'Close menu', jezik: 'Language',
     },
-    opste: {
+    opste: { vozilo: 'Vehicle',
         noviProzor: 'opens in a new window',
         preskoci: 'Skip to content', od: 'from', min: 'min', valuta: 'RSD', saznajVise: 'Learn more', pogledajSve: 'View all',
         zatvori: 'Close', nazad: 'Back', dalje: 'Next', pozovite: 'Call us', pisite: 'Message us', whatsapp: 'WhatsApp', viber: 'Viber',
@@ -34,7 +34,7 @@ export default {
         ],
         statusNaslov: 'Opening hours',
     },
-    cenovnik: {
+    cenovnik: { sviVozila: 'All vehicles', zaVozilo: 'Prices for',
         nadnaslov: 'Price list', naslov: 'Services & prices', uvod: 'Prices are in Serbian dinars (RSD). For services marked “from”, the exact price is agreed at the consultation, before we start.',
         zaKoga: 'For whom?', svi: 'Everyone', zene: 'Women', muskarci: 'Men', deca: 'Kids', zakazi: 'Book',
         pdvDa: 'Prices include VAT.', pdvNe: 'The salon is not VAT-registered.', prazno: 'No services for this selection.',

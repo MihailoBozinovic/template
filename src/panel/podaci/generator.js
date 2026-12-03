@@ -7,6 +7,7 @@
  * „živo”. Isti seed daje iste podatke, a izmene iz panela čuva Skladiste.jsx.
  */
 import { danUNedelji, dodajDane, radnoVremeDana, sadaUSalonu, uMinute } from '../../lib/vreme.js';
+import { najnizaCena, trajanjeZa } from '../../lib/cene.js';
 
 export const VERZIJA_PODATAKA = 3;
 
@@ -52,7 +53,8 @@ export function napraviPodatke(salon, { danas = sadaUSalonu().datum, minutSada =
     /* ── Usluge i kategorije (iz salon.js) ── */
     const kategorije = salon.kategorije.map((k, i) => ({ id: k.id, naziv: tekst(k.naziv), za: k.za ?? [], redosled: i, slika: k.slika ?? '' }));
     const usluge = salon.kategorije.flatMap((k) => k.usluge.map((u) => ({
-        id: u.id, kategorija: k.id, naziv: tekst(u.naziv), opis: tekst(u.opis), trajanje: u.trajanje, cena: u.cena,
+        // Panel ne zna za vozila: cena i trajanje se svode na jedan broj.
+        id: u.id, kategorija: k.id, naziv: tekst(u.naziv), opis: tekst(u.opis), trajanje: trajanjeZa(u), cena: najnizaCena(u),
         cenaOd: !!u.cenaOd, aktivna: true, online: true, za: k.za ?? [],
     })));
     const uslugaPoId = Object.fromEntries(usluge.map((u) => [u.id, u]));

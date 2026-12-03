@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, Calendar, Check, ChevronUp, Clock, Search, User, X } from 'lucide-react';
 import { useSajt } from '../kontekst/Sajt.jsx';
 import { cena, datumDugo, trajanje } from '../lib/format.js';
+import { cenaJeOd, cenaZa, opcijeVozila, trajanjeZa } from '../lib/cene.js';
+import IzborVozila, { procitajVozilo } from '../components/IzborVozila.jsx';
 import { daniZaZakazivanje, danUNedelji, sadaUSalonu, dodajDane, terminiZaDan, uMinute } from '../lib/vreme.js';
 import {
     dozvoljeniKorak, greskePodataka, imaCenuOd, linkKanala, posaljiZahtev, stilistiZa, sveUsluge, tekstPoruke,
@@ -158,7 +160,11 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
     const stilista = salon.tim.find((r) => r.id === stilistaId) ?? null;
     const koraci = vidljiviKoraci(izabrane.length ? stilisti.length : 0);
     const korak = dozvoljeniKorak(s.korak, { usluge: izabrane, datum: s.datum, vreme: s.vreme }, koraci);
-    const minuta = ukupnoTrajanje(izabrane);
+    // Vozilo je izabrano još na cenovniku i pamti se za posetu; kod delatnosti
+    // bez cena po vozilu ostaje null i ništa se ne menja.
+    const [vozilo, setVozilo] = useState(procitajVozilo);
+    const imaVozila = opcijeVozila(salon).length > 0;
+    const minuta = ukupnoTrajanje(izabrane, vozilo, salon);
     const radnici = stilista ? [stilista] : stilisti;
     const kljucRadnika = radnici.map((r) => r.id).join();
     const maks = salon.zakazivanje.maksUsluga ?? 1;
@@ -229,7 +235,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
     };
 
     const nazivUsluge = (u) => tx(u.naziv);
-    const cenaTekst = `${imaCenuOd(izabrane) ? `${t.opste.od} ` : ''}${cena(ukupnaCena(izabrane), jezik)}`;
+    const cenaTekst = `${imaCenuOd(izabrane, vozilo) ? `${t.opste.od} ` : ''}${cena(ukupnaCena(izabrane, vozilo), jezik)}`;
     const datumTekst = s.datum ? `${t.dani.dugo[danUNedelji(s.datum)]}, ${datumDugo(s.datum, t, jezik)}` : '';
     const poruka = () => tekstPoruke({
         izabrane, stilista: stilista?.ime ?? null, datumTekst, vreme: s.vreme, podaci: s.podaci, nazivUsluge, cenaTekst, trajanjeTekst: trajanje(minuta, jezik),
@@ -239,9 +245,10 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
         const tekst = poruka();
         const kanal = salon.zakazivanje.kanal ?? {};
         const zahtev = {
-            usluge: izabrane.map((u) => ({ id: u.id, naziv: nazivUsluge(u), trajanje: u.trajanje, cena: u.cena, cenaOd: Boolean(u.cenaOd) })),
+            usluge: izabrane.map((u) => ({ id: u.id, naziv: nazivUsluge(u), trajanje: trajanjeZa(u, vozilo), cena: cenaZa(u, vozilo), cenaOd: cenaJeOd(u, vozilo) })),
             stilista: stilista ? { id: stilista.id, ime: stilista.ime } : null,
-            datum: s.datum, vreme: s.vreme, trajanje: minuta, ukupno: ukupnaCena(izabrane),
+            datum: s.datum, vreme: s.vreme, trajanje: minuta, ukupno: ukupnaCena(izabrane, vozilo),
+            ...(vozilo ? { vozilo } : {}),
             ime: s.podaci.ime.trim(), telefon: normalizujTelefon(s.podaci.telefon), email: s.podaci.email.trim() || null,
             napomena: s.podaci.napomena.trim() || null, jezik, saglasnost: true, poslato: new Date().toISOString(),
         };
@@ -371,6 +378,15 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
                     </div>
                 )}
 
+                {/* Vozilo se bira pre usluga: kod auto-usluga cena i trajanje zavise
+                    od njega, pa bez njega lista pokazuje samo „od”. Kod salona
+                    `opcijeVozila` vrati prazno i ovde se ne iscrtava ništa. */}
+                {imaVozila && (
+                    <div className="mt-4">
+                        <IzborVozila vozilo={vozilo} onIzbor={setVozilo} sviVozila={false} />
+                    </div>
+                )}
+
                 <div className="mt-4 space-y-8">
                     {!prikazaneKategorije.length && <p className="m-0 py-8 text-center opacity-70">{t.cenovnik.prazno}</p>}
                     {prikazaneKategorije.map((k) => (
@@ -398,7 +414,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
                                                     <span className="mt-1 flex flex-wrap items-center gap-x-2 text-sm opacity-65">
                                                         <span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true" />{trajanje(u.trajanje, jezik)}</span>
                                                         <span aria-hidden="true">·</span>
-                                                        <span className="tabular-nums">{u.cenaOd && `${t.opste.od} `}{cena(u.cena, jezik)}</span>
+                                                        <span className="tabular-nums">{cenaJeOd(u, vozilo) && `${t.opste.od} `}{cena(cenaZa(u, vozilo), jezik)}</span>
                                                     </span>
                                                 </span>
                                                 <Kvacica ukljucena={izabrana} okrugla={maks === 1} />
@@ -622,7 +638,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
                     <li key={u.id} className="flex items-start justify-between gap-3">
                         <span className="min-w-0">{nazivUsluge(u)}<span className="block text-xs opacity-70">{trajanje(u.trajanje, jezik)}</span></span>
                         <span className="flex shrink-0 items-center gap-2">
-                            <span className="whitespace-nowrap tabular-nums opacity-75">{cena(u.cena, jezik)}</span>
+                            <span className="whitespace-nowrap tabular-nums opacity-75">{cena(cenaZa(u, vozilo), jezik)}</span>
                             {korak === 'usluga' && (
                                 <button type="button" onClick={() => toggleUsluga(u)} aria-label={`${t.opste.zatvori}: ${nazivUsluge(u)}`} className="-m-1 p-1 opacity-50 hover:opacity-100"><X size={14} /></button>
                             )}

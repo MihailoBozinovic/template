@@ -4,7 +4,7 @@ export default {
         pocetna: 'Početna', cenovnik: 'Usluge i cene', tim: 'Tim', galerija: 'Galerija', oNama: 'O nama',
         kontakt: 'Kontakt', pitanja: 'Pitanja', zakazi: 'Zakaži termin', meni: 'Meni', zatvori: 'Zatvori meni', jezik: 'Jezik',
     },
-    opste: {
+    opste: { vozilo: 'Vozilo',
         noviProzor: 'otvara se u novom prozoru',
         preskoci: 'Preskoči na sadržaj', od: 'od', min: 'min', valuta: 'RSD', saznajVise: 'Saznajte više', pogledajSve: 'Pogledajte sve',
         zatvori: 'Zatvori', nazad: 'Nazad', dalje: 'Dalje', pozovite: 'Pozovite', pisite: 'Pišite nam', whatsapp: 'WhatsApp', viber: 'Viber',
@@ -34,7 +34,7 @@ export default {
         ],
         statusNaslov: 'Radno vreme',
     },
-    cenovnik: {
+    cenovnik: { sviVozila: 'Sva vozila', zaVozilo: 'Cene za',
         nadnaslov: 'Cenovnik', naslov: 'Usluge i cene', uvod: 'Cene su u dinarima. Kod usluga označenih sa „od” tačnu cenu dobijate na konsultaciji, pre početka rada.',
         zaKoga: 'Za koga?', svi: 'Svi', zene: 'Žene', muskarci: 'Muškarci', deca: 'Deca', zakazi: 'Zakaži',
         pdvDa: 'Cene sadrže PDV.', pdvNe: 'Salon nije u sistemu PDV-a.', prazno: 'Za ovaj izbor nema usluga.',

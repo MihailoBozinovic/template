@@ -14,6 +14,7 @@
  * Specifikacija: docs/teme/hjuston.md. Stilovi: ./tema.css. Tekstovi: ./tekstovi.js.
  */
 import '@fontsource/cormorant-garamond/700.css';
+import { najnizaUKategoriji } from '../../lib/cene.js';
 import '@fontsource/cormorant-garamond/700-italic.css';
 import './tema.css';
 
@@ -275,7 +276,7 @@ const Usluge = () => {
                         <h3 className="hj-plocica-naslov">{tx(k.naziv)}</h3>
                         <p className="hj-plocica-tekst">{tx(k.opis)}</p>
                         <Link to={`${p('cenovnik')}#${k.id}`} className="hj-link hj-plocica-link">
-                            {t.opste.od} {cena(Math.min(...k.usluge.map((u) => u.cena)), jezik)}
+                            {t.opste.od} {cena(najnizaUKategoriji(k), jezik)}
                         </Link>
                     </li>
                 ))}

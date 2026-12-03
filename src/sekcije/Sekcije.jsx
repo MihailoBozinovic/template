@@ -1,4 +1,5 @@
 import React from 'react';
+import { najnizaUKategoriji } from '../lib/cene.js';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Gift, Star } from 'lucide-react';
 import { useSajt } from '../kontekst/Sajt.jsx';
@@ -9,7 +10,7 @@ import { LogotipiBrendova } from '../components/delovi.jsx';
 import { brendoviSalona } from '../lib/brendovi.js';
 
 /** Najniža cena u kategoriji („od 1.600 RSD”). */
-const najnizaCena = (k) => Math.min(...k.usluge.map((u) => u.cena));
+const najnizaCena = najnizaUKategoriji;
 
 /* ── Izjava i brojevi ─────────────────────────────────────────────────── */
 export const Izjava = () => {
