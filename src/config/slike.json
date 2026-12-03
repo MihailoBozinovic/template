@@ -603,6 +603,24 @@
       640
     ]
   },
+  "/slike/pilates-galerija-03.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/pilates-galerija-04.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
   "/slike/pilates-hero-1.webp": {
     "w": 1417,
     "h": 945,
@@ -616,6 +634,24 @@
     "h": 641,
     "varijante": [
       640
+    ]
+  },
+  "/slike/pilates-hero-3.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/pilates-o-nama.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
     ]
   },
   "/slike/poliranje.webp": {

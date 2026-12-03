@@ -76,6 +76,8 @@ export default {
     galerija: [
         { slika: '/slike/pilates-galerija-01.webp', kategorija: 'reformer', opis: { sr: 'Reformer u jutarnjem svetlu', en: 'Reformer in the morning light' } },
         { slika: '/slike/pilates-galerija-02.webp', kategorija: 'prostirka', opis: { sr: 'Sala za prostirke', en: 'The mat room' } },
+        { slika: '/slike/pilates-galerija-03.webp', kategorija: 'prostirka', opis: { sr: 'Vežba na prostirci', en: 'Working on the mat' } },
+        { slika: '/slike/pilates-galerija-04.webp', kategorija: '', opis: { sr: 'Studio pred prvi čas', en: 'The studio before the first session' } },
     ],
 
     pocetna: {
@@ -87,7 +89,7 @@ export default {
                 sr: 'Individualni časovi i dueti, najviše dvoje u terminu. Počinjemo procenom držanja, a ne planom vežbi — jer isti bol u leđima kod dvoje ljudi ima dva različita uzroka.',
                 en: 'One-to-one sessions and duets, never more than two people at a time. We start with a posture assessment rather than a training plan — because the same back pain has two different causes in two different people.',
             },
-            slike: ['/slike/pilates-hero-1.webp', '/slike/pilates-hero-2.webp'],
+            slike: ['/slike/pilates-hero-1.webp', '/slike/pilates-hero-2.webp', '/slike/pilates-hero-3.webp'],
         },
         izjava: {
             sr: 'Ne prodajemo mesečne karte i ne brojimo dolaske. Dolazite kad vam odgovara, a mi pamtimo dokle smo stigli prošli put.',
@@ -130,7 +132,7 @@ export default {
                 en: 'Most people come to us because of their back or neck, after years of sitting. That is why the first session is an assessment rather than a workout — a plan only makes sense once we have seen how you stand and breathe.',
             },
         ],
-        slika: '/slike/pilates-hero-1.webp',
+        slika: '/slike/pilates-o-nama.webp',
         vrednosti: [
             { naslov: { sr: 'Jedan čovek, jedan instruktor', en: 'One person, one instructor' }, tekst: { sr: 'Najviše dvoje u terminu, i to samo kad dolaze zajedno.', en: 'Two at most, and only when they come together.' } },
             { naslov: { sr: 'Bez članarina', en: 'No memberships' }, tekst: { sr: 'Plaća se čas koji ste došli. Nema paketa koji ističu.', en: 'You pay for the session you attended. No packages that expire.' } },
