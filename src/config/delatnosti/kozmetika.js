@@ -74,12 +74,12 @@ export default {
     ],
 
     galerija: [
-        { slika: '/slike/galerija-01.webp', kategorija: 'lice', opis: { sr: 'Tretman lica u toku', en: 'A facial in progress' } },
-        { slika: '/slike/galerija-02.webp', kategorija: 'pogled', opis: { sr: 'Laminacija obrva', en: 'Brow lamination' } },
-        { slika: '/slike/galerija-03.webp', kategorija: '', opis: { sr: 'Kabina', en: 'The treatment room' } },
-        { slika: '/slike/galerija-04.webp', kategorija: 'lice', opis: { sr: 'Analiza kože', en: 'Skin analysis' } },
-        { slika: '/slike/galerija-05.webp', kategorija: 'pogled', opis: { sr: 'Lifting trepavica', en: 'Lash lift' } },
-        { slika: '/slike/galerija-06.webp', kategorija: '', opis: { sr: 'Preparati', en: 'The products' } },
+        { slika: '/slike/kozmetika-galerija-01.webp', kategorija: 'lice', opis: { sr: 'Tretman lica u toku', en: 'A facial in progress' } },
+        { slika: '/slike/kozmetika-galerija-02.webp', kategorija: 'pogled', opis: { sr: 'Laminacija obrva', en: 'Brow lamination' } },
+        { slika: '/slike/kozmetika-galerija-03.webp', kategorija: '', opis: { sr: 'Kabina', en: 'The treatment room' } },
+        { slika: '/slike/kozmetika-galerija-04.webp', kategorija: 'lice', opis: { sr: 'Analiza kože', en: 'Skin analysis' } },
+        { slika: '/slike/kozmetika-galerija-05.webp', kategorija: 'pogled', opis: { sr: 'Lifting trepavica', en: 'Lash lift' } },
+        { slika: '/slike/kozmetika-galerija-06.webp', kategorija: '', opis: { sr: 'Preparati', en: 'The products' } },
     ],
 
     pocetna: {
@@ -91,7 +91,7 @@ export default {
                 sr: 'Tretmani lica, depilacija, obrve i trepavice. Počinjemo analizom kože i kažemo koliko dolazaka realno treba — i šta radite kod kuće između njih.',
                 en: 'Facials, waxing, brows and lashes. We start with a skin analysis and tell you how many visits it realistically takes — and what you do at home in between.',
             },
-            slike: ['/slike/hero-1.webp', '/slike/hero-2.webp', '/slike/hero-3.webp'],
+            slike: ['/slike/kozmetika-hero-1.webp', '/slike/kozmetika-hero-2.webp', '/slike/kozmetika-hero-3.webp'],
         },
         izjava: {
             sr: 'Jedan tretman pred svadbu neće popraviti ono što se gradilo godinama. Radije ćemo vam to reći unapred nego da vam prodamo nadu.',
@@ -134,7 +134,7 @@ export default {
                 en: 'Facials work in courses, so we keep a record for every client — which product, what strength, how the skin reacted. That is why the next treatment starts where the last one stopped, even six months later.',
             },
         ],
-        slika: '/slike/o-nama.webp',
+        slika: '/slike/kozmetika-o-nama.webp',
         vrednosti: [
             { naslov: { sr: 'Iskreno o rezultatu', en: 'Honest about the result' }, tekst: { sr: 'Kažemo šta tretman može, a šta traži dermatologa.', en: 'We say what a treatment can do and what needs a dermatologist.' } },
             { naslov: { sr: 'Zdravstveni podaci su poverljivi', en: 'Health data is confidential' }, tekst: { sr: 'Alergije i terapija stoje u kartonu, vidi ih samo ko radi tretman.', en: 'Allergies and medication live in the record, seen only by whoever does the treatment.' } },

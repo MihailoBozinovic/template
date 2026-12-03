@@ -71,12 +71,12 @@ export default {
     ],
 
     galerija: [
-        { slika: '/slike/galerija-01.webp', kategorija: 'sisanje', opis: { sr: 'Fade sa prelazom na nulu', en: 'Skin fade' } },
-        { slika: '/slike/galerija-02.webp', kategorija: 'brada', opis: { sr: 'Brijanje britvom', en: 'Razor shave' } },
-        { slika: '/slike/galerija-03.webp', kategorija: 'sisanje', opis: { sr: 'Klasičan rez makazama', en: 'Classic scissor cut' } },
-        { slika: '/slike/galerija-04.webp', kategorija: '', opis: { sr: 'Stolica i ogledalo', en: 'The chair and the mirror' } },
-        { slika: '/slike/galerija-05.webp', kategorija: 'brada', opis: { sr: 'Oblikovanje brade', en: 'Beard shaping' } },
-        { slika: '/slike/galerija-06.webp', kategorija: '', opis: { sr: 'Alat', en: 'The tools' } },
+        { slika: '/slike/berbernica-galerija-01.webp', kategorija: 'sisanje', opis: { sr: 'Fade sa prelazom na nulu', en: 'Skin fade' } },
+        { slika: '/slike/berbernica-galerija-02.webp', kategorija: 'brada', opis: { sr: 'Brijanje britvom', en: 'Razor shave' } },
+        { slika: '/slike/berbernica-galerija-03.webp', kategorija: 'sisanje', opis: { sr: 'Klasičan rez makazama', en: 'Classic scissor cut' } },
+        { slika: '/slike/berbernica-galerija-04.webp', kategorija: '', opis: { sr: 'Stolica i ogledalo', en: 'The chair and the mirror' } },
+        { slika: '/slike/berbernica-galerija-05.webp', kategorija: 'brada', opis: { sr: 'Oblikovanje brade', en: 'Beard shaping' } },
+        { slika: '/slike/berbernica-galerija-06.webp', kategorija: '', opis: { sr: 'Alat', en: 'The tools' } },
     ],
 
     pocetna: {
@@ -88,7 +88,7 @@ export default {
                 sr: 'Berbernica bez muzike na sav glas i bez žurbe. Šišanje, brijanje britvom i nega brade — sa istim berberinom svaki put, ako tako hoćete.',
                 en: 'A barbershop with no blaring music and no rush. Cuts, razor shaves and beard care — with the same barber every time, if that is what you want.',
             },
-            slike: ['/slike/hero-1.webp', '/slike/hero-2.webp', '/slike/hero-3.webp'],
+            slike: ['/slike/berbernica-hero-1.webp', '/slike/berbernica-hero-2.webp', '/slike/berbernica-hero-3.webp'],
         },
         izjava: {
             sr: 'Dobar rez se ne vidi na dan šišanja nego treće nedelje, kad počne da raste. Zato pitamo koliko često dolazite pre nego što uzmemo makaze.',
@@ -131,7 +131,7 @@ export default {
                 en: 'We do classic cuts and fades equally, and we do not pretend one is more serious than the other. Come every three weeks and you get the same cut; come twice a year and you get something that survives.',
             },
         ],
-        slika: '/slike/o-nama.webp',
+        slika: '/slike/berbernica-o-nama.webp',
         vrednosti: [
             { naslov: { sr: 'Bez žurbe', en: 'No rush' }, tekst: { sr: 'Četrdeset minuta po čoveku, koliko god ljudi čekalo.', en: 'Forty minutes per person, however many are waiting.' } },
             { naslov: { sr: 'Cena na vratima', en: 'Prices on the door' }, tekst: { sr: 'Cenovnik je isti za sve i stoji i na sajtu i u lokalu.', en: 'One price list for everyone, on the site and on the wall.' } },

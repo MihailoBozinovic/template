@@ -61,7 +61,7 @@ export default {
                 sr: 'Parafin, masaža i crtež — sitnice zbog kojih se dolazi ponovo.',
                 en: 'Paraffin, massage and nail art — the small things that bring people back.',
             },
-            slika: '/slike/kategorija-nega-nokti.webp',
+            slika: '/slike/nokti-galerija-02.webp',
             usluge: [
                 { id: 'parafin', naziv: { sr: 'Parafinska kupka', en: 'Paraffin bath' }, trajanje: 25, cena: 1100 },
                 { id: 'masaza-ruku', naziv: { sr: 'Masaža ruku i podlaktica', en: 'Hand & forearm massage' }, trajanje: 20, cena: 900 },
@@ -73,14 +73,12 @@ export default {
     ],
 
     galerija: [
-        { slika: '/slike/galerija-01.webp', kategorija: 'ruke', opis: { sr: 'Gel lak u nude tonu', en: 'Nude gel polish' } },
-        { slika: '/slike/galerija-02.webp', kategorija: 'ruke', opis: { sr: 'Nadogradnja, bademasti oblik', en: 'Almond-shape extensions' } },
-        { slika: '/slike/galerija-03.webp', kategorija: 'noge', opis: { sr: 'Pedikir sa gel lakom', en: 'Pedicure with gel polish' } },
-        { slika: '/slike/galerija-04.webp', kategorija: '', opis: { sr: 'Radni sto', en: 'The work table' } },
-        { slika: '/slike/galerija-05.webp', kategorija: 'nega', opis: { sr: 'Parafinska kupka', en: 'Paraffin bath' } },
-        { slika: '/slike/galerija-06.webp', kategorija: 'ruke', opis: { sr: 'Francuski nokti', en: 'French tips' } },
-        { slika: '/slike/galerija-07.webp', kategorija: '', opis: { sr: 'Sterilizacija alata', en: 'Tool sterilisation' } },
-        { slika: '/slike/galerija-08.webp', kategorija: 'nega', opis: { sr: 'Crtež na noktima', en: 'Nail art' } },
+        { slika: '/slike/nokti-galerija-01.webp', kategorija: 'ruke', opis: { sr: 'Gel lak u nude tonu', en: 'Nude gel polish' } },
+        { slika: '/slike/nokti-galerija-02.webp', kategorija: 'ruke', opis: { sr: 'Nadogradnja, bademasti oblik', en: 'Almond-shape extensions' } },
+        { slika: '/slike/nokti-galerija-03.webp', kategorija: 'noge', opis: { sr: 'Pedikir sa gel lakom', en: 'Pedicure with gel polish' } },
+        { slika: '/slike/nokti-galerija-05.webp', kategorija: 'nega', opis: { sr: 'Parafinska kupka', en: 'Paraffin bath' } },
+        { slika: '/slike/nokti-galerija-06.webp', kategorija: 'ruke', opis: { sr: 'Francuski nokti', en: 'French tips' } },
+        { slika: '/slike/nokti-galerija-07.webp', kategorija: '', opis: { sr: 'Sterilizacija alata', en: 'Tool sterilisation' } },
     ],
 
     pocetna: {
@@ -92,7 +90,7 @@ export default {
                 sr: 'Manikir, pedikir i nadogradnja bez žurbe. Alat se sterilizuje posle svake mušterije, a oblik biramo prema tome šta radite rukama — ne prema tome šta je u trendu.',
                 en: 'Manicure, pedicure and extensions, unhurried. Tools are sterilised after every client, and we pick the shape around what you do with your hands — not around what is in fashion.',
             },
-            slike: ['/slike/hero-1.webp', '/slike/hero-2.webp', '/slike/hero-3.webp'],
+            slike: ['/slike/nokti-hero-1.webp', '/slike/nokti-hero-2.webp'],
         },
         izjava: {
             sr: 'Nokat koji puca za pet dana nije loš lak — nego pogrešan oblik i preduga dužina za vaš posao. O tome razgovaramo pre nego što počnemo.',
@@ -135,7 +133,7 @@ export default {
                 en: 'We do manicures, pedicures and extensions, and we take an ingrown nail as seriously as nail art. Many clients come for their feet and stay because nobody had asked them what they do for a living.',
             },
         ],
-        slika: '/slike/o-nama.webp',
+        slika: '/slike/nokti-hero-1.webp',
         vrednosti: [
             { naslov: { sr: 'Higijena pre svega', en: 'Hygiene first' }, tekst: { sr: 'Autoklav, jednokratne turpije i rukavice, evidencija sterilizacije.', en: 'Autoclave, single-use files and gloves, a sterilisation log.' } },
             { naslov: { sr: 'Iskreno o stanju', en: 'Honest about the state of things' }, tekst: { sr: 'Ako nokat treba da se odmori od gela, to ćemo vam reći, pa makar izgubili termin.', en: 'If a nail needs a break from gel we will say so, even if it costs us the booking.' } },

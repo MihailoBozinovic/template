@@ -1,4 +1,136 @@
 {
+  "/slike/balansiranje.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/berbernica-galerija-01.webp": {
+    "w": 1620,
+    "h": 1080,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/berbernica-galerija-02.webp": {
+    "w": 1024,
+    "h": 796,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/berbernica-galerija-03.webp": {
+    "w": 3840,
+    "h": 3101,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/berbernica-galerija-04.webp": {
+    "w": 960,
+    "h": 894,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/berbernica-galerija-05.webp": {
+    "w": 1024,
+    "h": 1024,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/berbernica-galerija-06.webp": {
+    "w": 1300,
+    "h": 1300,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/berbernica-hero-1.webp": {
+    "w": 960,
+    "h": 1440,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/berbernica-hero-2.webp": {
+    "w": 1024,
+    "h": 683,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/berbernica-hero-3.webp": {
+    "w": 3840,
+    "h": 3084,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/berbernica-o-nama.webp": {
+    "w": 2592,
+    "h": 1944,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/dijagnostika.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/enterijer.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/farovi.webp": {
+    "w": 3840,
+    "h": 2880,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/felna.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/folija.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
   "/slike/galerija-01.webp": {
     "w": 3840,
     "h": 5760,
@@ -80,6 +212,24 @@
       1920
     ]
   },
+  "/slike/gume-montaza.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/gume-stalak.webp": {
+    "w": 3840,
+    "h": 5748,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
   "/slike/hero-1.webp": {
     "w": 3840,
     "h": 2560,
@@ -107,6 +257,328 @@
       1920
     ]
   },
+  "/slike/kapi.webp": {
+    "w": 3840,
+    "h": 4800,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kategorija-brada.webp": {
+    "w": 1024,
+    "h": 683,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kategorija-depilacija.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kategorija-lice.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kategorija-nega-m.webp": {
+    "w": 1300,
+    "h": 1109,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/kategorija-noge.webp": {
+    "w": 1024,
+    "h": 683,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kategorija-pogled.webp": {
+    "w": 3840,
+    "h": 2160,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kategorija-prostirka.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kategorija-reformer.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kategorija-ruke.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kategorija-sisanje.webp": {
+    "w": 1620,
+    "h": 1080,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/keramika.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kljucevi.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kocnice.webp": {
+    "w": 3840,
+    "h": 2565,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kombi.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/koza.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kozmetika-galerija-01.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kozmetika-galerija-02.webp": {
+    "w": 3840,
+    "h": 2695,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kozmetika-galerija-03.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kozmetika-galerija-04.webp": {
+    "w": 3024,
+    "h": 4032,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kozmetika-galerija-05.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kozmetika-galerija-06.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kozmetika-hero-1.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/kozmetika-hero-2.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kozmetika-hero-3.webp": {
+    "w": 3840,
+    "h": 2160,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/kozmetika-o-nama.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/lepota-hero-2.webp": {
+    "w": 1024,
+    "h": 802,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/lepota-hero-3.webp": {
+    "w": 960,
+    "h": 720,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/lift.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/mehanicar.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/motor-bicikl.webp": {
+    "w": 3840,
+    "h": 5868,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/motor.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/nokti-galerija-01.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/nokti-galerija-02.webp": {
+    "w": 1024,
+    "h": 683,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/nokti-galerija-03.webp": {
+    "w": 1024,
+    "h": 768,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/nokti-galerija-05.webp": {
+    "w": 1024,
+    "h": 683,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/nokti-galerija-06.webp": {
+    "w": 2048,
+    "h": 1536,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/nokti-galerija-07.webp": {
+    "w": 3840,
+    "h": 3072,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/nokti-hero-1.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/nokti-hero-2.webp": {
+    "w": 1024,
+    "h": 685,
+    "varijante": [
+      640
+    ]
+  },
   "/slike/o-nama.webp": {
     "w": 3840,
     "h": 2563,
@@ -116,9 +588,129 @@
       1920
     ]
   },
+  "/slike/pilates-galerija-01.webp": {
+    "w": 1417,
+    "h": 945,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/pilates-galerija-02.webp": {
+    "w": 960,
+    "h": 640,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/pilates-hero-1.webp": {
+    "w": 1417,
+    "h": 945,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/pilates-hero-2.webp": {
+    "w": 960,
+    "h": 641,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/poliranje.webp": {
+    "w": 3840,
+    "h": 1675,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
   "/slike/poziv.webp": {
     "w": 3840,
     "h": 2561,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/pranje-pena.webp": {
+    "w": 3840,
+    "h": 3840,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/pranje-rucno.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/radionica.webp": {
+    "w": 3840,
+    "h": 1938,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/servis-ulje.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/sjaj.webp": {
+    "w": 3840,
+    "h": 2400,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/studio.webp": {
+    "w": 3840,
+    "h": 5120,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/susenje.webp": {
+    "w": 3840,
+    "h": 5120,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/tabla.webp": {
+    "w": 3840,
+    "h": 2159,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/tehnicki.webp": {
+    "w": 3840,
+    "h": 5760,
     "varijante": [
       640,
       1280,

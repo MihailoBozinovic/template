@@ -60,7 +60,7 @@ export default {
                 sr: 'Salon u kojem ne morate da planirate tri odlaska u tri dana. Boja se nanosi, pa dok deluje radimo nokte — izlazite gotovi, a ne na pola.',
                 en: 'A salon where you do not have to plan three trips on three days. Colour goes on, and while it develops we do your nails — you leave finished, not half-done.',
             },
-            slike: ['/slike/hero-1.webp', '/slike/hero-2.webp', '/slike/hero-3.webp'],
+            slike: ['/slike/lepota-hero-2.webp', '/slike/lepota-hero-3.webp'],
         },
         izjava: {
             sr: 'Najveća ušteda nije u ceni nego u vremenu. Dva sata kod nas zamenjuju tri popodneva po gradu.',
@@ -103,7 +103,7 @@ export default {
                 en: 'Today nine people work across three parts of the salon, but there is one record. The colourist sees you had a peel last week, the therapist sees what you are allergic to — and nobody copies anything out of a notebook.',
             },
         ],
-        slika: '/slike/o-nama.webp',
+        slika: '/slike/lepota-hero-2.webp',
         vrednosti: [
             { naslov: { sr: 'Vreme pre cene', en: 'Time before price' }, tekst: { sr: 'Spajamo usluge da biste izašli gotovi iz jednog dolaska.', en: 'We combine services so one visit leaves you finished.' } },
             { naslov: { sr: 'Jedan karton', en: 'One record' }, tekst: { sr: 'Boja, koža i nokti u istoj istoriji, sa alergijama na vrhu.', en: 'Hair, skin and nails in one history, with allergies at the top.' } },
