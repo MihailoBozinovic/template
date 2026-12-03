@@ -90,7 +90,7 @@ export default {
                 sr: 'Manikir, pedikir i nadogradnja bez žurbe. Alat se sterilizuje posle svake mušterije, a oblik biramo prema tome šta radite rukama — ne prema tome šta je u trendu.',
                 en: 'Manicure, pedicure and extensions, unhurried. Tools are sterilised after every client, and we pick the shape around what you do with your hands — not around what is in fashion.',
             },
-            slike: ['/slike/nokti-hero-1.webp', '/slike/nokti-hero-2.webp'],
+            slike: ['/slike/nokti-hero-1.webp', '/slike/nokti-hero-2.webp', '/slike/nokti-hero-3.webp'],
         },
         izjava: {
             sr: 'Nokat koji puca za pet dana nije loš lak — nego pogrešan oblik i preduga dužina za vaš posao. O tome razgovaramo pre nego što počnemo.',

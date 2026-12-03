@@ -78,6 +78,7 @@ export default {
         { slika: '/slike/pilates-galerija-02.webp', kategorija: 'prostirka', opis: { sr: 'Sala za prostirke', en: 'The mat room' } },
         { slika: '/slike/pilates-galerija-03.webp', kategorija: 'prostirka', opis: { sr: 'Vežba na prostirci', en: 'Working on the mat' } },
         { slika: '/slike/pilates-galerija-04.webp', kategorija: '', opis: { sr: 'Studio pred prvi čas', en: 'The studio before the first session' } },
+        { slika: '/slike/pilates-galerija-05.webp', kategorija: 'prostirka', opis: { sr: 'Vežba za stabilnost trupa', en: 'Core stability work' } },
     ],
 
     pocetna: {

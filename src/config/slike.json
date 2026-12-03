@@ -469,6 +469,15 @@
       1920
     ]
   },
+  "/slike/lepota-hero-1.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
   "/slike/lepota-hero-2.webp": {
     "w": 1024,
     "h": 802,
@@ -579,6 +588,15 @@
       640
     ]
   },
+  "/slike/nokti-hero-3.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
   "/slike/o-nama.webp": {
     "w": 3840,
     "h": 2563,
@@ -619,6 +637,14 @@
       640,
       1280,
       1920
+    ]
+  },
+  "/slike/pilates-galerija-05.webp": {
+    "w": 1417,
+    "h": 945,
+    "varijante": [
+      640,
+      1280
     ]
   },
   "/slike/pilates-hero-1.webp": {

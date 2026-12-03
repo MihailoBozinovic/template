@@ -60,7 +60,7 @@ export default {
                 sr: 'Salon u kojem ne morate da planirate tri odlaska u tri dana. Boja se nanosi, pa dok deluje radimo nokte — izlazite gotovi, a ne na pola.',
                 en: 'A salon where you do not have to plan three trips on three days. Colour goes on, and while it develops we do your nails — you leave finished, not half-done.',
             },
-            slike: ['/slike/lepota-hero-2.webp', '/slike/lepota-hero-3.webp'],
+            slike: ['/slike/lepota-hero-1.webp', '/slike/lepota-hero-2.webp', '/slike/lepota-hero-3.webp'],
         },
         izjava: {
             sr: 'Najveća ušteda nije u ceni nego u vremenu. Dva sata kod nas zamenjuju tri popodneva po gradu.',
