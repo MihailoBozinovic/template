@@ -58,16 +58,30 @@ const TemaFooter = () => { const { tema } = useSajt(); const F = komponenteTeme(
 
 function Okvir() {
     const { pathname, hash } = useLocation();
-    const { tema, jezik } = useSajt();
+    const { salon, tema, jezik } = useSajt();
     const kljuc = kljucIzPutanje(pathname);
     const Stranica = STRANICE[kljuc] ?? NijePronadjeno;
     const prvi = useRef(true);
 
     useGlatkiSkrol(tema.pokret.glatkiSkrol);
 
-    // Na promenu stranice: meta podaci, vrh stranice (ili sidro), bez skoka pri prvom učitavanju.
+    /*
+     * Meta podaci prate i DELATNOST, ne samo stranicu.
+     *
+     * U biraču se sadržaj menja bez promene adrese, pa bi naslov kartice i OG
+     * kartica inače ostali na prethodnoj delatnosti — demo link poslat
+     * klijentu za nokte imao bi u tabu naziv frizerskog salona.
+     *
+     * Odvojeno od skrola ispod namerno: `salon` u zavisnostima tog efekta
+     * značio bi skok na vrh strane pri svakoj promeni delatnosti, a posetilac
+     * tada gleda birač na dnu ekrana.
+     */
     useEffect(() => {
-        primeniMeta(metaStranice(kljuc, jezik));
+        primeniMeta(metaStranice(kljuc, jezik, salon));
+    }, [kljuc, jezik, salon]);
+
+    // Na promenu stranice: vrh stranice (ili sidro), bez skoka pri prvom učitavanju.
+    useEffect(() => {
         if (prvi.current) { prvi.current = false; return; }
         if (hash) {
             const el = document.getElementById(decodeURIComponent(hash.slice(1)));

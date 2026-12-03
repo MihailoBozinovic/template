@@ -3,7 +3,17 @@
  * stranicu na svakom jeziku. Isti kod koristi prerender (statički <head> u
  * dist/) i browser (pri promeni stranice), pa se nikad ne raziđu.
  */
-import { salon } from '../config/sajt.js';
+/*
+ * `salon` je PARAMETAR svake funkcije ovde, sa podrazumevanom vrednošću —
+ * podacima sajta iz salon.js. Prerender i sve što zove bez argumenta dobijaju
+ * isto što i ranije.
+ *
+ * Razlog je birač delatnosti: kad posetilac u demou pređe na „Studio za
+ * nokte”, naslov kartice i OG kartica moraju da prate sadržaj. Dok se čitalo
+ * statički iz modula, demo link poslat klijentu za nokte imao je u tabu i u
+ * pregledu linka naziv frizerskog salona.
+ */
+import { salon as salonSajta } from '../config/sajt.js';
 import { SVI_JEZICI, putanja, tx, RUTE } from '../i18n/jezici.js';
 import { recnik } from '../i18n/index.js';
 import { najnizaCena, zavisiOdVozila } from './cene.js';
@@ -12,7 +22,7 @@ import { sveUsluge } from './zakazivanje.js';
 import { DOMEN, apsolutno } from './baza.js';
 import { naciniPlacanja } from './brendovi.js';
 
-export const aktivniJezici = () => (salon.jezici?.length ? salon.jezici : ['sr']).filter((j) => SVI_JEZICI[j]);
+export const aktivniJezici = (salon = salonSajta) => (salon.jezici?.length ? salon.jezici : ['sr']).filter((j) => SVI_JEZICI[j]);
 
 /** Stranice koje idu u sitemap (pravne su indeksirane, ali niskog prioriteta). */
 export const INDEKSIRANE = Object.keys(RUTE);
@@ -20,16 +30,16 @@ export const INDEKSIRANE = Object.keys(RUTE);
 const DAN_SCHEMA = { pon: 'Monday', uto: 'Tuesday', sre: 'Wednesday', cet: 'Thursday', pet: 'Friday', sub: 'Saturday', ned: 'Sunday' };
 
 
-const podaciZaTekst = (jezik) => ({
+const podaciZaTekst = (jezik, salon = salonSajta) => ({
     naziv: salon.naziv,
     slogan: tx(salon.slogan, jezik),
     grad: tx(salon.lokacija.grad, jezik),
     adresa: salon.lokacija.adresa,
 });
 
-const naslovOpis = (kljuc, jezik) => {
+const naslovOpis = (kljuc, jezik, salon = salonSajta) => {
     const t = recnik(jezik).seo;
-    const s = podaciZaTekst(jezik);
+    const s = podaciZaTekst(jezik, salon);
     const pravno = ['privatnost', 'uslovi', 'kolacici'].includes(kljuc);
     const podr = {
         naslov: t[kljuc] ? t[kljuc](s) : salon.naziv,
@@ -42,7 +52,7 @@ const naslovOpis = (kljuc, jezik) => {
     };
 };
 
-const schemaPreduzeca = (jezik) => {
+const schemaPreduzeca = (jezik, salon = salonSajta) => {
     const id = `${DOMEN}/#salon`;
     const k = salon.kontakt;
     const l = salon.lokacija;
@@ -85,7 +95,7 @@ const schemaPreduzeca = (jezik) => {
     };
 };
 
-const katalog = (jezik) => ({
+const katalog = (jezik, salon = salonSajta) => ({
     '@type': 'OfferCatalog',
     name: recnik(jezik).cenovnik.naslov,
     itemListElement: salon.kategorije.map((k) => ({
@@ -111,25 +121,25 @@ const mrvice = (kljuc, jezik, naslov) => ({
 });
 
 /** Kompletni meta podaci za stranicu. `kljuc` null = 404. */
-export const metaStranice = (kljuc, jezik) => {
-    const jezici = aktivniJezici();
+export const metaStranice = (kljuc, jezik, salon = salonSajta) => {
+    const jezici = aktivniJezici(salon);
     const lang = SVI_JEZICI[jezik];
     if (!kljuc) {
         const t = recnik(jezik).nijePronadjeno;
         return { lang: jezik, naslov: `${t.naslov} — ${salon.naziv}`, opis: t.tekst, robots: 'noindex, follow', alternativni: [], jsonLd: null };
     }
-    const { naslov, opis } = naslovOpis(kljuc, jezik);
+    const { naslov, opis } = naslovOpis(kljuc, jezik, salon);
     const canonical = apsolutno(putanja(kljuc, jezik));
     const alternativni = jezici.map((j) => ({ hreflang: j, href: apsolutno(putanja(kljuc, j)) }));
     if (jezici.length > 1) alternativni.push({ hreflang: 'x-default', href: apsolutno(putanja(kljuc, jezici[0])) });
 
     const graf = [];
-    const biz = schemaPreduzeca(jezik);
+    const biz = schemaPreduzeca(jezik, salon);
     if (kljuc === 'pocetna') {
         graf.push({ '@type': 'WebSite', '@id': `${DOMEN}/#sajt`, url: canonical, name: salon.naziv, inLanguage: lang.locale, publisher: { '@id': biz['@id'] } });
         graf.push(biz);
     } else if (kljuc === 'cenovnik') {
-        graf.push({ ...biz, hasOfferCatalog: katalog(jezik) });
+        graf.push({ ...biz, hasOfferCatalog: katalog(jezik, salon) });
     } else if (kljuc === 'kontakt') {
         graf.push(biz);
     } else if (kljuc === 'pitanja' && salon.pitanja?.length) {
