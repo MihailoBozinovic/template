@@ -7,7 +7,7 @@
  * Za GitHub Pages to radi .github/workflows/pages.yml. Bez toga sve je kao
  * pre: koren domena i `domen` iz salon.js.
  */
-import { salon } from '../config/salon.js';
+import { salon } from '../config/sajt.js';
 
 const env = (typeof import.meta !== 'undefined' && import.meta.env) || {};
 

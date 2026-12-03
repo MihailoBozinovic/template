@@ -11,7 +11,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const koren = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { salon } = await import(pathToFileURL(path.join(koren, 'src/config/salon.js')).href);
+// Sastavljeni podaci (predložak delatnosti + izmene iz salon.js), isto što čita i sajt.
+const { salon } = await import(pathToFileURL(path.join(koren, 'src/config/sajt.js')).href);
 const { TEME } = await import(pathToFileURL(path.join(koren, 'src/config/teme.js')).href);
 const blago = process.argv.includes('--blago');
 

@@ -45,7 +45,7 @@ const strana = (url) => {
         .replace('<meta name="theme-color" content="#FFFCF5">', `<meta name="theme-color" content="${tema.boje.paper}">`)
         .replace('<!--head-->', head)
         .replace('<!--tema-->', `<style id="tema">${cssTeme(tema)}</style>${temeSkripta}`)
-        .replace('data-ssr-app', `data-tema="${tema.id}"`)
+        .replace('data-ssr-app', `data-tema="${tema.id}" data-delatnost="${salon.delatnost}"`)
         .replace('<!--app-->', html);
 };
 

@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import App from './App.jsx';
 import { BAZA, DOMEN, apsolutno } from './lib/baza.js';
-import { salon } from './config/salon.js';
+import { salon } from './config/sajt.js';
 import { TEME, resiTemu, cssTeme, atributiTeme } from './config/teme.js';
 import { metaStranice, headHtml, aktivniJezici, INDEKSIRANE } from './lib/seo.js';
 import { putanja, jezikIzPutanje, kljucIzPutanje, SVI_JEZICI } from './i18n/jezici.js';
@@ -14,7 +14,7 @@ export const render = (url) => {
     const tema = resiTemu(salon.tema);
     const html = renderToString(
         <StaticRouter location={`${BAZA}${url}`} basename={BAZA || undefined}>
-            <App tema={tema} />
+            <App tema={tema} delatnost={salon.delatnost} />
         </StaticRouter>,
     );
     const jezik = jezikIzPutanje(url);

@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import './fontovi.js';
 import './index.css';
 import App from './App.jsx';
-import { pocetnaTema, primeniTemu } from './lib/tema.js';
+import { pocetnaDelatnost, pocetnaTema, primeniTemu } from './lib/tema.js';
 import { BAZA } from './lib/baza.js';
 
 document.documentElement.classList.add('js');
@@ -37,15 +37,16 @@ if (jePanel) {
     });
 } else {
     const tema = pocetnaTema();
+    const delatnost = pocetnaDelatnost();
     primeniTemu(tema);
     const app = (
         <React.StrictMode>
             <BrowserRouter basename={BAZA || undefined}>
-                <App tema={tema} />
+                <App tema={tema} delatnost={delatnost} />
             </BrowserRouter>
         </React.StrictMode>
     );
-    if (koren.hasChildNodes() && koren.dataset.tema === tema.id) {
+    if (koren.hasChildNodes() && koren.dataset.tema === tema.id && koren.dataset.delatnost === delatnost) {
         hydrateRoot(koren, app);
     } else {
         koren.innerHTML = '';

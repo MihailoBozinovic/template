@@ -3,7 +3,7 @@
  * stranicu na svakom jeziku. Isti kod koristi prerender (statički <head> u
  * dist/) i browser (pri promeni stranice), pa se nikad ne raziđu.
  */
-import { salon } from '../config/salon.js';
+import { salon } from '../config/sajt.js';
 import { SVI_JEZICI, putanja, tx, RUTE } from '../i18n/jezici.js';
 import { recnik } from '../i18n/index.js';
 import { DANI_PO_INDEKSU } from './vreme.js';
@@ -54,7 +54,10 @@ const schemaPreduzeca = (jezik) => {
     }));
     const cene = sveUsluge(salon).map((u) => u.cena).filter(Boolean);
     return {
-        '@type': salon.tip === 'berbernica' ? 'BarberShop' : 'HairSalon',
+        // Tip preduzeća za Google dolazi iz delatnosti (src/config/delatnosti/),
+        // ranije iz `salon.tip`. Nova delatnost donosi svoj `schema` i ovde se
+        // ništa ne menja.
+        '@type': salon.delatnostInfo?.schema ?? 'HairSalon',
         '@id': id,
         name: salon.naziv,
         description: tx(salon.opis, jezik),

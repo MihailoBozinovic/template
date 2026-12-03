@@ -9,7 +9,7 @@
  * menja: stranice čitaju `usePanel()` i zovu `dodaj / izmeni / obrisi`.
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { salon } from '../../config/salon.js';
+import { salon } from '../../config/sajt.js';
 import { napraviPodatke, VERZIJA_PODATAKA } from './generator.js';
 import { danas as danasDatum } from '../format.js';
 

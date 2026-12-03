@@ -89,10 +89,10 @@ function Okvir() {
     );
 }
 
-export default function App({ tema }) {
+export default function App({ tema, delatnost }) {
     const { pathname } = useLocation();
     return (
-        <SajtProvider jezik={jezikIzPutanje(pathname)} tema={tema}>
+        <SajtProvider jezik={jezikIzPutanje(pathname)} tema={tema} delatnost={delatnost}>
             <Okvir />
         </SajtProvider>
     );

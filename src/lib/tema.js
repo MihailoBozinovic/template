@@ -1,30 +1,50 @@
 /*
- * Aktivna tema u browseru.
+ * Aktivna tema i delatnost u browseru.
  *
- * Tema sajta je ona iz salon.js. Birač tema (vidljiv dok je `demo: true` ili u
- * `npm run dev`) menja izgled ODMAH, bez ponovnog učitavanja: prepisuje
- * <style id="tema"> i atribute na <html>, a izbor pamti u ovom browseru
- * (localStorage) i u adresi (?tema=soho — link za slanje klijentu).
+ * Tema i delatnost sajta su one iz salon.js. Birač (vidljiv dok je
+ * `demo: true` ili u `npm run dev`) menja izgled i sadržaj ODMAH, bez ponovnog
+ * učitavanja: tema prepisuje <style id="tema"> i atribute na <html>, a
+ * delatnost menja usluge, tekstove i galeriju. Izbor se pamti u ovom browseru
+ * (localStorage) i može da se pošalje linkom — na primer
+ * `?tema=holivud&delatnost=nokti`, što je demo za tačno tog klijenta.
+ *
+ * Čita se iz salon.js, a ne iz sastavljenog sajt.js: `demo` i `tema` su podaci
+ * klijenta i ne smeju da zavise od toga koja se delatnost trenutno gleda.
  */
-import { salon } from '../config/salon.js';
+import { salon as podesavanja } from '../config/salon.js';
 import { TEME, resiTemu, cssTeme, atributiTeme } from '../config/teme.js';
+import { DELATNOSTI, idDelatnosti } from '../config/sajt.js';
 
 const KLJUC = 'tema.pregled.v1';
+const KLJUC_DELATNOST = 'delatnost.pregled.v1';
 
-export const biracUkljucen = () => Boolean(salon.demo) || Boolean(import.meta.env?.DEV);
+export const biracUkljucen = () => Boolean(podesavanja.demo) || Boolean(import.meta.env?.DEV);
 
 /** Zapis teme iz salon.js (string ili objekat sa izmenama). */
-export const temaSajta = () => salon.tema;
-export const idTemeSajta = () => resiTemu(salon.tema).id;
+export const temaSajta = () => podesavanja.tema;
+export const idTemeSajta = () => resiTemu(podesavanja.tema).id;
+export const delatnostSajta = () => idDelatnosti(podesavanja.delatnost);
+
+const izAdreseIliMemorije = (param, kljuc) => {
+    try {
+        return new URLSearchParams(window.location.search).get(param) || localStorage.getItem(kljuc);
+    } catch {
+        return null; // privatni prozor
+    }
+};
 
 /** Tema za ovaj prikaz: ?tema=… → zapamćeni pregled → tema sajta. */
 export const pocetnaTema = () => {
     if (typeof window === 'undefined' || !biracUkljucen()) return resiTemu(temaSajta());
-    let id = null;
-    try {
-        id = new URLSearchParams(window.location.search).get('tema') || localStorage.getItem(KLJUC);
-    } catch { /* privatni prozor */ }
+    const id = izAdreseIliMemorije('tema', KLJUC);
     return id && TEME[id] ? zaId(id) : resiTemu(temaSajta());
+};
+
+/** Delatnost za ovaj prikaz: ?delatnost=… → zapamćeni pregled → delatnost sajta. */
+export const pocetnaDelatnost = () => {
+    if (typeof window === 'undefined' || !biracUkljucen()) return delatnostSajta();
+    const id = izAdreseIliMemorije('delatnost', KLJUC_DELATNOST);
+    return id && DELATNOSTI[id] ? id : delatnostSajta();
 };
 
 /** Za id koji je i tema sajta vraća verziju SA izmenama iz salon.js. */
@@ -45,21 +65,24 @@ export const primeniTemu = (tema) => {
     if (boja) boja.setAttribute('content', tema.boje.paper);
 };
 
-export const zapamtiPregled = (id) => {
+const zapamti = (kljuc, param, id, podrazumevano) => {
     try {
-        if (id === idTemeSajta()) localStorage.removeItem(KLJUC);
-        else localStorage.setItem(KLJUC, id);
+        if (id === podrazumevano) localStorage.removeItem(kljuc);
+        else localStorage.setItem(kljuc, id);
         const url = new URL(window.location.href);
-        if (url.searchParams.has('tema')) {
-            url.searchParams.set('tema', id);
+        if (url.searchParams.has(param)) {
+            url.searchParams.set(param, id);
             window.history.replaceState(null, '', url);
         }
     } catch { /* privatni prozor */ }
 };
 
-/** U `npm run dev`: upisuje temu u salon.js (Vite middleware u vite.config.js). */
-export const sacuvajUKonfiguraciju = async (id) => {
-    const odg = await fetch('/__tema', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tema: id }) });
+export const zapamtiPregled = (id) => zapamti(KLJUC, 'tema', id, idTemeSajta());
+export const zapamtiDelatnost = (id) => zapamti(KLJUC_DELATNOST, 'delatnost', id, delatnostSajta());
+
+/** U `npm run dev`: upisuje temu ili delatnost u salon.js (Vite middleware u vite.config.js). */
+export const sacuvajUKonfiguraciju = async (id, polje = 'tema') => {
+    const odg = await fetch('/__tema', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ polje, id }) });
     if (!odg.ok) throw new Error(await odg.text());
-    try { localStorage.removeItem(KLJUC); } catch { /* */ }
+    try { localStorage.removeItem(polje === 'delatnost' ? KLJUC_DELATNOST : KLJUC); } catch { /* */ }
 };

@@ -8,7 +8,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
     Bell, CalendarPlus, ChevronDown, ChevronsLeft, ChevronsRight, ExternalLink, LogOut, Menu, Moon, RotateCcw, Search, Sun, UserCircle2, X, ArrowRightLeft,
 } from 'lucide-react';
-import { salon } from '../config/salon.js';
+import { salon } from '../config/sajt.js';
 import { BAZA } from '../lib/baza.js';
 import { RASPORED_MENIJA, STAVKE } from './meni.js';
 import { ULOGE, usePanel, useIndeksi, imeKlijenta } from './podaci/Skladiste.jsx';

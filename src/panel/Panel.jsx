@@ -5,7 +5,7 @@
 import React, { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import './panel.css';
-import { salon } from '../config/salon.js';
+import { salon } from '../config/sajt.js';
 import { PanelProvider, usePanel } from './podaci/Skladiste.jsx';
 import { TerminiProvider } from './termini.jsx';
 import { ruteUloge, STAVKE } from './meni.js';

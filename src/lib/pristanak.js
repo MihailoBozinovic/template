@@ -2,7 +2,7 @@
  * Saglasnost za kolačiće (ZZPL / GDPR). Neophodni rade uvek; analitika (GA4,
  * Meta Pixel) se učitava TEK posle „Prihvati sve”, nikad pre.
  */
-import { salon } from '../config/salon.js';
+import { salon } from '../config/sajt.js';
 
 const KLJUC = 'pristanak.v1';
 export const DOGADJAJ = 'pristanak-promenjen';

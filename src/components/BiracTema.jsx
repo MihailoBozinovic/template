@@ -4,26 +4,34 @@ import { useLocation } from 'react-router-dom';
 import { useSajt } from '../kontekst/Sajt.jsx';
 import { kljucIzPutanje } from '../i18n/jezici.js';
 import { TEME } from '../config/teme.js';
-import { idTemeSajta, sacuvajUKonfiguraciju } from '../lib/tema.js';
+import { DELATNOSTI } from '../config/sajt.js';
+import { delatnostSajta, idTemeSajta, sacuvajUKonfiguraciju } from '../lib/tema.js';
 import { cx } from './primitivi.jsx';
 import { BAZA } from '../lib/baza.js';
 
 /*
- * BIRAČ TEMA — jedan klik menja ceo izgled sajta (boje, fontove, raspored,
- * animacije), bez ponovnog učitavanja. Vidi se samo dok je `demo: true` ili u
- * `npm run dev`; na pravom sajtu ga nema.
+ * BIRAČ TEME I DELATNOSTI — jedan klik menja ceo sajt, bez ponovnog
+ * učitavanja. Tema menja izgled (boje, fontove, raspored, animacije);
+ * delatnost menja sadržaj (usluge, cene, tekstove, galeriju i tip preduzeća
+ * za Google). Vidi se samo dok je `demo: true` ili u `npm run dev`; na pravom
+ * sajtu ga nema.
  *
- * U `npm run dev` dugme „Postavi kao temu sajta” upisuje izbor u salon.js.
- * Na objavljenom demo sajtu izbor važi u tom browseru, a link sa ?tema=…
- * pokazuje klijentu tačno tu temu.
+ * Zbog ovoga jedan te isti demo sajt pokazuje i frizera, i berbernicu, i
+ * studio za nokte — bez drugog deploya i bez drugog poddomena. Link sa
+ * `?tema=holivud&delatnost=nokti` otvara tačno tu kombinaciju, pa se klijentu
+ * šalje njegov demo, a ne tuđi.
+ *
+ * U `npm run dev` dugme „Postavi…” upisuje izbor u salon.js.
  */
 export default function BiracTema() {
-    const { t, tema, postaviTemu } = useSajt();
+    const { t, tema, postaviTemu, delatnost, postaviDelatnost, tx } = useSajt();
     // Na zakazivanju je na telefonu traka sa dugmetom na dnu — birač ide iznad nje.
     const naZakazivanju = kljucIzPutanje(useLocation().pathname) === 'zakazivanje';
     const [otvoren, setOtvoren] = useState(false);
+    const [kartica, setKartica] = useState('teme');
     const [poruka, setPoruka] = useState('');
     const [temaSajta, setTemaSajta] = useState(idTemeSajta());
+    const [delatnostUKonfiguraciji, setDelatnostUKonfiguraciji] = useState(delatnostSajta());
     const dev = Boolean(import.meta.env?.DEV);
 
     useEffect(() => {
@@ -33,12 +41,17 @@ export default function BiracTema() {
         return () => window.removeEventListener('keydown', esc);
     }, [otvoren]);
 
-    useEffect(() => setPoruka(''), [tema.id]);
+    useEffect(() => setPoruka(''), [tema.id, delatnost]);
+
+    const naTemama = kartica === 'teme';
+    const izabrano = naTemama ? tema.id : delatnost;
+    const upisano = naTemama ? temaSajta : delatnostUKonfiguraciji;
 
     const sacuvaj = async () => {
         try {
-            await sacuvajUKonfiguraciju(tema.id);
-            setTemaSajta(tema.id);
+            await sacuvajUKonfiguraciju(izabrano, naTemama ? 'tema' : 'delatnost');
+            if (naTemama) setTemaSajta(tema.id);
+            else setDelatnostUKonfiguraciji(delatnost);
             setPoruka(t.tema.sacuvano);
         } catch (e) {
             setPoruka(String(e.message || e));
@@ -63,8 +76,25 @@ export default function BiracTema() {
                             <X size={16} />
                         </button>
                     </div>
+
+                    {/* Dve kartice: izgled i sadržaj. Isti birač, dve nezavisne ose. */}
+                    <div className="flex gap-1 border-b border-black/10 px-2 py-2">
+                        {[['teme', t.tema.teme ?? 'Teme', TEME[tema.id]?.naziv], ['delatnosti', t.tema.delatnosti ?? 'Delatnosti', tx(DELATNOSTI[delatnost]?.naziv)]].map(([id, naslov, izbor]) => (
+                            <button
+                                key={id}
+                                type="button"
+                                onClick={() => setKartica(id)}
+                                aria-pressed={kartica === id}
+                                className={cx('flex-1 rounded-lg px-3 py-2 text-left transition-colors', kartica === id ? 'bg-black/[0.06]' : 'hover:bg-black/[0.035]')}
+                            >
+                                <span className="block text-[13px] font-semibold">{naslov}</span>
+                                <span className="block truncate text-[11px] text-black/55">{izbor}</span>
+                            </button>
+                        ))}
+                    </div>
+
                     <ul className="m-0 max-h-[56vh] list-none space-y-1 overflow-y-auto p-2">
-                        {Object.entries(TEME).map(([id, tm]) => {
+                        {naTemama && Object.entries(TEME).map(([id, tm]) => {
                             const aktivna = tema.id === id;
                             return (
                                 <li key={id}>
@@ -91,20 +121,44 @@ export default function BiracTema() {
                                 </li>
                             );
                         })}
+
+                        {!naTemama && Object.entries(DELATNOSTI).map(([id, d]) => {
+                            const aktivna = delatnost === id;
+                            return (
+                                <li key={id}>
+                                    <button
+                                        type="button"
+                                        onClick={() => postaviDelatnost(id)}
+                                        aria-pressed={aktivna}
+                                        className={cx('flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors', aktivna ? 'bg-black/[0.06]' : 'hover:bg-black/[0.035]')}
+                                    >
+                                        <span className="min-w-0 flex-1">
+                                            <span className="flex items-center gap-2 text-sm font-semibold">
+                                                {tx(d.naziv)}
+                                                {id === delatnostUKonfiguraciji && <span className="rounded bg-black/[0.07] px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-black/60">{t.tema.aktivna}</span>}
+                                            </span>
+                                            <span className="block text-xs leading-snug text-black/55">{tx(d.opis)}</span>
+                                        </span>
+                                        {aktivna && <Check size={16} className="shrink-0" />}
+                                    </button>
+                                </li>
+                            );
+                        })}
                     </ul>
+
                     <div className="space-y-2 border-t border-black/10 px-4 py-3 text-xs">
-                        <p className="m-0 text-black/60">{TEME[tema.id]?.opis}</p>
+                        <p className="m-0 text-black/60">{naTemama ? TEME[tema.id]?.opis : tx(DELATNOSTI[delatnost]?.opis)}</p>
                         {dev ? (
                             <button
                                 type="button"
                                 onClick={sacuvaj}
-                                disabled={tema.id === temaSajta}
+                                disabled={izabrano === upisano}
                                 className="w-full rounded-lg bg-[#1d1d1f] px-3 py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-35"
                             >
                                 {t.tema.sacuvaj}
                             </button>
                         ) : (
-                            <p className="m-0 text-black/60">{t.tema.samoPregled} <code className="rounded bg-black/5 px-1">tema: &apos;{tema.id}&apos;</code></p>
+                            <p className="m-0 text-black/60">{t.tema.samoPregled} <code className="rounded bg-black/5 px-1">{naTemama ? 'tema' : 'delatnost'}: &apos;{izabrano}&apos;</code></p>
                         )}
                         {poruka && <p className="m-0 font-medium text-emerald-700" role="status">{poruka}</p>}
                     </div>
@@ -117,7 +171,7 @@ export default function BiracTema() {
                     aria-expanded={otvoren}
                     className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/95 px-3.5 py-2 text-[13px] font-medium shadow-lg backdrop-blur-xl transition-transform hover:-translate-y-0.5 sm:px-4 sm:py-2.5 sm:text-sm"
                 >
-                    <Palette size={16} /><span className={naZakazivanju ? 'hidden lg:inline' : ''}>{t.tema.otvori} · <span className="text-black/55">{TEME[tema.id]?.naziv}</span></span>
+                    <Palette size={16} /><span className={naZakazivanju ? 'hidden lg:inline' : ''}>{TEME[tema.id]?.naziv} · <span className="text-black/55">{tx(DELATNOSTI[delatnost]?.naziv)}</span></span>
                 </button>
                 {/* Demo panel salona (src/panel) — samo na demo sajtu, kao i birač. */}
                 <a
