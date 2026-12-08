@@ -1,6 +1,7 @@
 /* Srpski (latinica) — tekstovi interfejsa. Tekstovi o salonu su u src/config/salon.js. */
 export default {
     nav: {
+        raspored: 'Raspored časova', 
         pocetna: 'Početna', cenovnik: 'Usluge i cene', tim: 'Tim', galerija: 'Galerija', oNama: 'O nama',
         kontakt: 'Kontakt', pitanja: 'Pitanja', zakazi: 'Zakaži termin', meni: 'Meni', zatvori: 'Zatvori meni', jezik: 'Jezik',
     },
@@ -76,6 +77,19 @@ export default {
             email: 'E-mail', napomena: 'Napomena', izvor: 'Poslato sa sajta',
         },
     },
+    casovi: {
+        nadnaslov: 'Grupni časovi', naslov: 'Raspored časova',
+        uvod: 'Izaberite čas i prijavite se online — mesto je vaše čim salon potvrdi prijavu porukom.',
+        grupni: 'Grupni čas', doOsoba: (n) => `do ${n} osoba`, instruktor: 'Instruktor', sala: 'Sala', trajanje: 'Trajanje', svi: 'Svi časovi',
+        mesta: (n) => (n % 10 === 1 && n % 100 !== 11 ? `još ${n} mesto` : `još ${n} mesta`),
+        pun: 'Popunjeno', poslednje: 'Poslednje mesto', prijaviSe: 'Prijavi se', listaCekanja: 'Lista čekanja',
+        ovaNedelja: 'Ova nedelja', sledecaNedelja: 'Sledeća nedelja', nemaCasova: 'Ovog dana nema časova.', nedeljni: 'Nedeljni raspored',
+        nemaRasporeda: 'Ovde se radi po individualnim terminima — izaberite vreme koje vam odgovara.',
+        izaberiCas: 'Izaberite čas', prijavaNaCas: 'Prijava na čas', samoJedan: 'Grupni čas se zakazuje sam — za drugu uslugu napravite posebnu prijavu.',
+        clanarineNadnaslov: 'Članarine i paketi', clanarineNaslov: 'Dolazite redovno, plaćajte manje',
+        clanarineUvod: 'Članarina ili paket se kupuje u studiju, pri prvom dolasku. Na čas se i dalje prijavljujete ovde, kao i svi.',
+        pitajte: 'Pitajte za paket', najpopularnije: 'Najpopularnije', pogledajRaspored: 'Pogledajte raspored',
+    },
     footer: {
         zakaziNaslov: 'Spremni za novi izgled?', navigacija: 'Stranice', pravno: 'Pravne informacije', prava: 'Sva prava zadržana.',
         pib: 'PIB', mb: 'Matični broj', delatnost: 'Šifra delatnosti', sediste: 'Sedište', nijePdv: 'Nije u sistemu PDV-a', podesavanjaKolacica: 'Podešavanja kolačića',
@@ -90,6 +104,7 @@ export default {
     },
     nijePronadjeno: { naslov: 'Stranica nije pronađena', tekst: 'Adresa je možda promenjena. Vratite se na početnu ili zakažite termin.', pocetna: 'Na početnu' },
     seo: {
+        raspored: (s) => `Raspored časova — ${s.naziv}`, rasporedOpis: (s) => `Nedeljni raspored grupnih časova u ${s.naziv}: vreme, instruktor i slobodna mesta. Prijavite se online.`,
         pocetna: (s) => `${s.naziv} — ${s.slogan}, ${s.grad}`,
         cenovnik: (s) => `Usluge i cene — ${s.naziv}`, cenovnikOpis: (s) => `Cenovnik usluga salona ${s.naziv}: šišanje, farbanje, pramenovi, nega kose i berbernica. Zakažite online.`,
         tim: (s) => `Tim — ${s.naziv}`, timOpis: (s) => `Upoznajte frizere i berberine salona ${s.naziv} i zakažite kod svog omiljenog.`,

@@ -2,6 +2,7 @@ import React from 'react';
 import { useSajt } from '../kontekst/Sajt.jsx';
 import { komponenteTeme } from '../teme/registar.js';
 import Hero from '../sekcije/Hero.jsx';
+import CasoviPocetna from '../sekcije/CasoviPocetna.jsx';
 import { Brendovi, GalerijaTraka, Izjava, Recenzije, TimPregled, Usluge, Vaucer, ZastoMi, ZavrsniPoziv } from '../sekcije/Sekcije.jsx';
 
 /*
@@ -16,7 +17,10 @@ export default function Pocetna() {
     const { tema } = useSajt();
     const k = komponenteTeme(tema.id);
     const H = k.Hero ?? Hero;
-    const sekcije = k.pocetna ?? PODRAZUMEVANE_SEKCIJE;
+    // Grupni časovi (fitness, joga, pilates…) idu odmah posle prve sekcije teme;
+    // CasoviPocetna sama ne iscrtava ništa kad delatnost nema raspored.
+    const teme = k.pocetna ?? PODRAZUMEVANE_SEKCIJE;
+    const sekcije = [...teme.slice(0, 1), CasoviPocetna, ...teme.slice(1)];
     return (
         <>
             <H />

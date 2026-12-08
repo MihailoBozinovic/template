@@ -22,6 +22,7 @@ import { ChevronLeft, ChevronRight, Clock, Mail, Smartphone } from 'lucide-react
 import { useSajt } from '../../kontekst/Sajt.jsx';
 import { kljucIzPutanje } from '../../i18n/jezici.js';
 import { javno } from '../../lib/baza.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { zaboraviPristanak } from '../../lib/pristanak.js';
 import { Foto, Kontejner, Naslov, cx, IkonaFacebook, IkonaInstagram, IkonaTikTok } from '../../components/primitivi.jsx';
 import { DugmeMenija, useMeni, useSkrol, useZakaziLink } from '../../components/Header.jsx';
@@ -112,7 +113,7 @@ const MeniVS = ({ meni }) => {
                                 <ChevronRight className="vs-meni-strelica" size={30} strokeWidth={0.9} aria-hidden="true" />
                             </button>
                         </li>
-                        {MENI.map((k) => (
+                        {saRasporedom(MENI, salon).map((k) => (
                             <li key={k}><Link to={p(k)} className="vs-meni-link" onClick={zatvori}>{t.nav[k]}</Link></li>
                         ))}
                         <li><ZakaziLink className="vs-meni-link" onClick={zatvori}>{t.nav.zakazi}</ZakaziLink></li>
@@ -197,7 +198,7 @@ export function Header() {
                                     ))}
                                 </ul>
                             </li>
-                            {NAV.map((k) => (
+                            {saRasporedom(NAV, salon).map((k) => (
                                 <li key={k}><Link to={p(k)} className={klasa} aria-current={aktivna === k ? 'page' : undefined}>{t.nav[k]}</Link></li>
                             ))}
                             <li><ZakaziLink className={klasa} aria-current={aktivna === 'zakazivanje' ? 'page' : undefined}>{t.nav.zakazi}</ZakaziLink></li>
@@ -298,7 +299,7 @@ export function Footer() {
         <footer className="vs-footer mt-auto">
             <nav aria-label={t.footer.navigacija}>
                 <ul className="vs-footer-linkovi">
-                    {['pocetna', 'cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'].map((k) => (
+                    {saRasporedom(['pocetna', 'cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'], salon).map((k) => (
                         <li key={k}><Link to={p(k)}>{t.nav[k]}</Link></li>
                     ))}
                 </ul>

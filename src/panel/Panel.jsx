@@ -5,7 +5,7 @@
 import React, { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import './panel.css';
-import { salon } from '../config/sajt.js';
+import { salon } from './salonPanela.js';
 import { PanelProvider, usePanel } from './podaci/Skladiste.jsx';
 import { TerminiProvider } from './termini.jsx';
 import { ruteUloge, STAVKE } from './meni.js';
@@ -16,6 +16,7 @@ import { ShieldOff } from 'lucide-react';
 
 import Pocetna from './stranice/Pocetna.jsx';
 import Kalendar from './stranice/Kalendar.jsx';
+import Casovi from './stranice/Casovi.jsx';
 import Zahtevi from './stranice/Zahtevi.jsx';
 import ListaCekanja from './stranice/ListaCekanja.jsx';
 import NoviTerminStrana from './stranice/NoviTerminStrana.jsx';
@@ -45,7 +46,7 @@ import Dnevnik from './stranice/Dnevnik.jsx';
 import Profil from './stranice/Profil.jsx';
 
 const STRANICE = {
-    kalendar: Kalendar, zahtevi: Zahtevi, 'lista-cekanja': ListaCekanja, 'novi-termin': NoviTerminStrana, 'dnevni-promet': DnevniPromet,
+    kalendar: Kalendar, casovi: Casovi, zahtevi: Zahtevi, 'lista-cekanja': ListaCekanja, 'novi-termin': NoviTerminStrana, 'dnevni-promet': DnevniPromet,
     analitika: Analitika, popunjenost: Popunjenost, ocene: Ocene, klijenti: Klijenti, kartoteka: Kartoteka, otkazivanja: Otkazivanja,
     raspored: Raspored, odsustva: Odsustva, osoblje: Osoblje, zarade: Zarade, usluge: Usluge, proizvodi: Proizvodi,
     vauceri: Vauceri, 'promo-kodovi': PromoKodovi, sms: Sms, 'izgled-sajta': IzgledSajta, galerija: Galerija,

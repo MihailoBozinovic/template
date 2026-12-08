@@ -8,6 +8,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSajt } from '../../kontekst/Sajt.jsx';
 import { zaboraviPristanak } from '../../lib/pristanak.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { grupisanoRadnoVreme } from '../../lib/vreme.js';
 import { IkonaFacebook, IkonaInstagram, IkonaTikTok, Kontejner } from '../../components/primitivi.jsx';
 import { useZakaziLink } from '../../components/Header.jsx';
@@ -82,7 +83,7 @@ export default function FooterSoho() {
                     <nav aria-label={t.footer.navigacija}>
                         <Kolona naslov={t.footer.navigacija}>
                             <ul className="soho-footer-linkovi">
-                                {['cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'].map((kl) => (
+                                {saRasporedom(['cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'], salon).map((kl) => (
                                     <li key={kl}><Link to={p(kl)} className="soho-footer-link">{t.nav[kl]}</Link></li>
                                 ))}
                             </ul>

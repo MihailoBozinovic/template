@@ -9,6 +9,7 @@ import { CalendarCheck, Clock, MessageCircle, Sparkles } from 'lucide-react';
 import { useSajt } from '../../kontekst/Sajt.jsx';
 import { kljucIzPutanje } from '../../i18n/jezici.js';
 import { zaboraviPristanak } from '../../lib/pristanak.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { javno } from '../../lib/baza.js';
 import { Dugme, Kontejner, Pojava, cx } from '../../components/primitivi.jsx';
 import { RadnoVremeTabela, StatusOtvoreno, KarticePlacanja } from '../../components/delovi.jsx';
@@ -114,7 +115,7 @@ export default function PalmaFooter() {
                 <nav aria-label={t.footer.navigacija} className="p-footer-kolona">
                     <p className="p-prigusen m-0">{t.footer.navigacija}</p>
                     <ul className="p-gasi m-0 list-none p-0">
-                        {['cenovnik', 'tim', 'galerija', 'oNama', 'zakazivanje', 'kontakt', 'pitanja'].map((kl) => (
+                        {saRasporedom(['cenovnik', 'tim', 'galerija', 'oNama', 'zakazivanje', 'kontakt', 'pitanja'], salon).map((kl) => (
                             <li key={kl}><Link to={p(kl)} className="p-footer-link">{kl === 'zakazivanje' ? t.nav.zakazi : t.nav[kl]}</Link></li>
                         ))}
                     </ul>

@@ -25,6 +25,7 @@ import { useSajt } from '../../kontekst/Sajt.jsx';
 import { kljucIzPutanje } from '../../i18n/jezici.js';
 import { cena } from '../../lib/format.js';
 import { javno } from '../../lib/baza.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { zaboraviPristanak } from '../../lib/pristanak.js';
 import { Dugme, Foto, IkonaFacebook, IkonaInstagram, IkonaTikTok, IkonaViber, IkonaWhatsApp, Naslov, Pojava, cx } from '../../components/primitivi.jsx';
 import { STAVKE_MENIJA, useMeni, useSkrol, useZakaziLink } from '../../components/Header.jsx';
@@ -97,7 +98,7 @@ const ZvezdiceOcene = ({ className, velicina = 22 }) => {
 /* ── Header + meni preko celog ekrana ──────────────────────────────────── */
 
 const Meni = ({ meni }) => {
-    const { t, p } = useSajt();
+    const { t, p, salon } = useSajt();
     const { pathname } = useLocation();
     const aktivna = kljucIzPutanje(pathname);
     const zakazi = useZakaziLink();
@@ -110,7 +111,7 @@ const Meni = ({ meni }) => {
         return () => clearTimeout(id);
     }, [meni.otvoren]);
 
-    const stavke = STAVKE_MENIJA.flatMap((k) => (k === 'cenovnik' ? [k, 'zakazivanje'] : [k]));
+    const stavke = saRasporedom(STAVKE_MENIJA, salon).flatMap((k) => (k === 'cenovnik' ? [k, 'zakazivanje'] : [k]));
     return (
         <div
             id="hj-meni"
@@ -430,7 +431,7 @@ export const Footer = () => {
         <footer className="hj-footer">
             <nav aria-label={t.footer.navigacija}>
                 <ul className="hj-footer-linkovi">
-                    {['cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'].map((k) => (
+                    {saRasporedom(['cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'], salon).map((k) => (
                         <li key={k}><Link to={p(k)} className="hj-footer-link">{t.nav[k]}</Link></li>
                     ))}
                 </ul>

@@ -11,6 +11,7 @@ import Kolacici from './components/Kolacici.jsx';
 import BiracTema from './components/BiracTema.jsx';
 import Pocetna from './stranice/Pocetna.jsx';
 import Cenovnik from './stranice/Cenovnik.jsx';
+import Raspored from './stranice/Raspored.jsx';
 import Tim from './stranice/Tim.jsx';
 import Galerija from './stranice/Galerija.jsx';
 import ONama from './stranice/ONama.jsx';
@@ -23,6 +24,7 @@ import NijePronadjeno from './stranice/NijePronadjeno.jsx';
 const STRANICE = {
     pocetna: Pocetna,
     cenovnik: Cenovnik,
+    raspored: Raspored,
     tim: Tim,
     galerija: Galerija,
     oNama: ONama,

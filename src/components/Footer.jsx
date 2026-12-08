@@ -6,6 +6,7 @@ import { zaboraviPristanak } from '../lib/pristanak.js';
 import { Dugme, Kontejner, Naslov, cx } from './primitivi.jsx';
 import { Mreze, RadnoVremeTabela, StatusOtvoreno, KarticePlacanja } from './delovi.jsx';
 import { Logo, useZakaziLink } from './Header.jsx';
+import { saRasporedom } from '../lib/casovi.js';
 
 export default function Footer() {
     const { salon, t, tx, p, tema } = useSajt();
@@ -49,7 +50,7 @@ export default function Footer() {
                     <nav aria-label={t.footer.navigacija} className="space-y-3 text-sm lg:col-span-2">
                         <p className="nadnaslov m-0 opacity-70">{t.footer.navigacija}</p>
                         <ul className="m-0 list-none space-y-2 p-0">
-                            {['cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'].map((k) => (
+                            {saRasporedom(['cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'], salon).map((k) => (
                                 <li key={k}><Link to={p(k)} className="opacity-85 hover:opacity-100 hover:underline">{t.nav[k]}</Link></li>
                             ))}
                         </ul>

@@ -21,11 +21,16 @@ import { DANI_PO_INDEKSU } from './vreme.js';
 import { sveUsluge } from './zakazivanje.js';
 import { DOMEN, apsolutno } from './baza.js';
 import { naciniPlacanja } from './brendovi.js';
+import { imaCasove } from './casovi.js';
+import { recnikZa } from '../i18n/delatnosti.js';
 
 export const aktivniJezici = (salon = salonSajta) => (salon.jezici?.length ? salon.jezici : ['sr']).filter((j) => SVI_JEZICI[j]);
 
-/** Stranice koje idu u sitemap (pravne su indeksirane, ali niskog prioriteta). */
-export const INDEKSIRANE = Object.keys(RUTE);
+/** Stranice koje idu u sitemap (pravne su indeksirane, ali niskog prioriteta).
+ *  „Raspored časova” samo kad delatnost sajta ima grupne časove. */
+export const INDEKSIRANE = Object.keys(RUTE).filter((k) => k !== 'raspored' || imaCasove(salonSajta));
+/** Sve stranice koje prerender pravi (raspored uvek — demo menja delatnost u browseru). */
+export const SVE_STRANICE = Object.keys(RUTE);
 
 const DAN_SCHEMA = { pon: 'Monday', uto: 'Tuesday', sre: 'Wednesday', cet: 'Thursday', pet: 'Friday', sub: 'Saturday', ned: 'Sunday' };
 
@@ -38,7 +43,7 @@ const podaciZaTekst = (jezik, salon = salonSajta) => ({
 });
 
 const naslovOpis = (kljuc, jezik, salon = salonSajta) => {
-    const t = recnik(jezik).seo;
+    const t = recnikZa(jezik, salon).seo;
     const s = podaciZaTekst(jezik, salon);
     const pravno = ['privatnost', 'uslovi', 'kolacici'].includes(kljuc);
     const podr = {
@@ -159,7 +164,7 @@ export const metaStranice = (kljuc, jezik, salon = salonSajta) => {
         opis,
         canonical,
         alternativni,
-        robots: salon.demo ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
+        robots: salon.demo || (kljuc === 'raspored' && !imaCasove(salon)) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
         og: {
             type: 'website', title: naslov, description: opis, url: canonical,
             image: apsolutno(salon.seo?.slikaZaDeljenje || '/og-slika.jpg'), locale: lang.og,

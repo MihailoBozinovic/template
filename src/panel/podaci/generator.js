@@ -8,8 +8,9 @@
  */
 import { danUNedelji, dodajDane, radnoVremeDana, sadaUSalonu, uMinute } from '../../lib/vreme.js';
 import { najnizaCena, trajanjeZa } from '../../lib/cene.js';
+import { kljucCasa, zauzetoDemo } from '../../lib/casovi.js';
 
-export const VERZIJA_PODATAKA = 3;
+export const VERZIJA_PODATAKA = 5;
 
 /* ── Pseudo-slučajni brojevi (mulberry32) — isti seed, isti podaci ── */
 const rng = (seed) => () => {
@@ -55,7 +56,8 @@ export function napraviPodatke(salon, { danas = sadaUSalonu().datum, minutSada =
     const usluge = salon.kategorije.flatMap((k) => k.usluge.map((u) => ({
         // Panel ne zna za vozila: cena i trajanje se svode na jedan broj.
         id: u.id, kategorija: k.id, naziv: tekst(u.naziv), opis: tekst(u.opis), trajanje: trajanjeZa(u), cena: najnizaCena(u),
-        cenaOd: !!u.cenaOd, aktivna: true, online: true, za: k.za ?? [],
+        cenaOd: !!u.cenaOd, aktivna: true, online: true, za: u.za ?? k.za ?? [],
+        ...(u.grupni ? { grupni: true, kapacitet: u.kapacitet ?? 10 } : {}),
     })));
     const uslugaPoId = Object.fromEntries(usluge.map((u) => [u.id, u]));
 
@@ -145,7 +147,7 @@ export function napraviPodatke(salon, { danas = sadaUSalonu().datum, minutSada =
             let t = smena.od;
             while (t < smena.do - 20) {
                 if (!verovatno(osnovnaP)) { t += izaberi([15, 30, 30, 45, 60]); continue; }
-                const stane = rad.usluge.map((id) => uslugaPoId[id]).filter((u) => u && u.trajanje <= smena.do - t);
+                const stane = rad.usluge.map((id) => uslugaPoId[id]).filter((u) => u && !u.grupni && u.trajanje <= smena.do - t);
                 const mogu = stane.some((u) => !DODACI.includes(u.id)) ? stane.filter((u) => !DODACI.includes(u.id)) : stane;
                 if (!mogu.length) break;
                 const glavna = izaberiTezinski(mogu, tezina);
@@ -277,8 +279,38 @@ export function napraviPodatke(salon, { danas = sadaUSalonu().datum, minutSada =
         obavestiTelegram: true, obavestiEmail: false, depozit: false, listaCekanja: true,
     };
 
+    /* ── Grupni časovi (raspored iz delatnosti) ── */
+    const casovi = [];
+    if (salon.raspored?.length) {
+        for (let n = -42; n <= 14; n++) {
+            const d = dodajDane(danas, n);
+            if (!radnoVremeDana(d, salon)) continue;
+            const dan = danUNedelji(d);
+            for (const red of salon.raspored) {
+                const u = uslugaPoId[red.usluga];
+                if (!u || !red.dani?.includes(dan)) continue;
+                const od = uMinute(red.vreme);
+                const kapacitet = red.kapacitet ?? u.kapacitet ?? 10;
+                const kljuc = kljucCasa(u.id, d, red.vreme);
+                const prosao = n < 0 || (n === 0 && od + u.trajanje <= minutSada);
+                const broj = prosao ? Math.round(kapacitet * (0.55 + r() * 0.45)) : zauzetoDemo(kljuc, kapacitet, n);
+                // Čas „za žene” (ili muškarce) dobija samo te klijente.
+                const skup = u.za.includes('zene') ? zene : u.za.includes('muskarci') ? muskarci : klijenti;
+                const izabrani = new Set();
+                while (izabrani.size < Math.min(broj, skup.length)) izabrani.add(izaberiTezinski(skup, (k) => 1 / (1 + (klijenti.indexOf(k) % 50) * 0.2)).id);
+                casovi.push({
+                    id: `c${casovi.length + 1}`, kljuc, uslugaId: u.id, datum: d, od, trajanje: u.trajanje,
+                    instruktorId: radnici.some((x) => x.id === red.instruktor) ? red.instruktor : radnici[0]?.id ?? null,
+                    sala: tekst(red.sala), kapacitet, otkazan: false,
+                    prijave: [...izabrani].map((klijentId) => ({ klijentId, clanarina: verovatno(0.6), status: prosao ? (verovatno(0.9) ? 'dosao' : 'nije-dosao') : 'prijavljen' })),
+                    cekanje: !prosao && broj >= kapacitet ? Math.floor(r() * 4) : 0,
+                });
+            }
+        }
+    }
+
     return {
-        verzija: VERZIJA_PODATAKA, datum: danas,
+        verzija: VERZIJA_PODATAKA, datum: danas, delatnost: salon.delatnost, casovi,
         kategorije, usluge, radnici, smene, klijenti, termini, kartoteka, ocene, odsustva, listaCekanja, vauceri, promoKodovi,
         proizvodi, osoblje, smsKampanje, dnevnik, galerija, podaciSalona, podesavanja,
         blokirani: [{ id: 'b1', telefon: '064 000 1122', razlog: 'Tri nedolaska bez otkazivanja', datum: dodajDane(danas, -40) }],

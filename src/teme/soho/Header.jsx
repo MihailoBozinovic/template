@@ -14,6 +14,7 @@ import { kljucIzPutanje } from '../../i18n/jezici.js';
 import { NavLinkovi, STAVKE, STAVKE_MENIJA, useMeni, useSkrol, useZakaziLink } from '../../components/Header.jsx';
 import { IzborJezika } from '../../components/delovi.jsx';
 import { cx } from '../../components/primitivi.jsx';
+import { saRasporedom } from '../../lib/casovi.js';
 import { LogoS, Veza, useT } from './delovi.jsx';
 
 const useIzoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -82,7 +83,7 @@ const ZakaziPadajuci = () => {
 };
 
 const MeniS = ({ meni }) => {
-    const { t, p } = useSajt();
+    const { t, p, salon } = useSajt();
     const T = useT();
     const zakazi = useZakaziLink();
     const nacini = useNacini();
@@ -91,13 +92,14 @@ const MeniS = ({ meni }) => {
     const [podmeni, setPodmeni] = useState(false);
     useEffect(() => { if (!meni.otvoren) setPodmeni(false); }, [meni.otvoren]);
     const zatvori = () => meni.setOtvoren(false);
-    const n = STAVKE_MENIJA.length;
+    const stavke = saRasporedom(STAVKE_MENIJA, salon);
+    const n = stavke.length;
 
     return (
         <div id="mobilni-meni" className={cx('soho-meni', meni.otvoren && 'otvoren')} aria-hidden={!meni.otvoren} inert={!meni.otvoren ? '' : undefined}>
             <nav aria-label={t.nav.meni}>
                 <ul className="soho-meni-lista">
-                    {STAVKE_MENIJA.map((k, i) => (
+                    {stavke.map((k, i) => (
                         <li key={k} style={{ '--i': i }}>
                             <Link to={p(k)} onClick={zatvori} aria-current={aktivna === k ? 'page' : undefined} className="soho-meni-link">{t.nav[k]}</Link>
                         </li>
@@ -184,7 +186,7 @@ export default function HeaderSoho() {
                         <span /><span />
                     </button>
                     <nav aria-label={t.nav.meni} className="soho-nav">
-                        <NavLinkovi stavke={STAVKE} className="soho-nav-lista" klasaLinka="link-nav nadnaslov soho-nav-link" />
+                        <NavLinkovi stavke={STAVKE} klasaRasporeda="hidden min-[1440px]:block" className="soho-nav-lista" klasaLinka="link-nav nadnaslov soho-nav-link" />
                         <span className="soho-nav-crta" aria-hidden="true" />
                         <IzborJezika className="soho-jezici" />
                         <ZakaziPadajuci />

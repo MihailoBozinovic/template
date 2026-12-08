@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { sastaviSalon } from '../config/sajt.js';
-import { recnik } from '../i18n/index.js';
+import { recnikZa } from '../i18n/delatnosti.js';
 import { putanja, tx } from '../i18n/jezici.js';
 import { primeniTemu, zapamtiDelatnost, zapamtiPregled, zaId } from '../lib/tema.js';
 
@@ -34,7 +34,7 @@ export function SajtProvider({ jezik, tema: pocetna, delatnost: pocetnaDelatnost
     const vrednost = useMemo(() => ({
         salon,
         jezik,
-        t: recnik(jezik),
+        t: recnikZa(jezik, salon),
         tx: (v) => tx(v, jezik),
         p: (kljuc) => putanja(kljuc, jezik),
         tema,

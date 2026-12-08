@@ -1,6 +1,8 @@
 # Template Frizeri
 
-Sajt za frizerske salone i berbernice koji se za novog klijenta pravi
+Sajt za **svaki posao koji radi po zakazivanju** — frizer, berbernica, nokti,
+kozmetika, salon lepote, pilates, fitness, joga, masaža i spa, fizioterapija i
+auto-usluge — koji se za novog klijenta pravi
 **popunjavanjem jednog fajla** (`src/config/salon.js`) i ubacivanjem
 fotografija — bez diranja koda. Izlaz je statički sajt (`dist/`) koji radi na
 bilo kom hostingu.
@@ -16,6 +18,8 @@ koja se bira jednim klikom.
 | Jezici | srpski (`/`), engleski (`/en/…`), ruski (`/ru/…`) — prevedene adrese, `hreflang` |
 | Stranice | Početna, Usluge i cene, Tim, Galerija, O nama, Zakazivanje, Kontakt, Pitanja, Politika privatnosti, Uslovi, Kolačići, 404 |
 | SEO | svaka stranica unapred iscrtana (sadržaj u HTML-u), title/opis/canonical/hreflang/Open Graph, JSON-LD (`HairSalon`/`BarberShop`, radno vreme, cenovnik, FAQ), sitemap, robots |
+| Delatnosti | 15 — predlošci sadržaja u `src/config/delatnosti/` (vidi „Delatnosti” niže) |
+| Grupni časovi | raspored sa brojem mesta, prijava na čas, članarine i paketi (fitness, joga, pilates, fizioterapija) |
 | Teme | 9 — vidi [docs/TEME.md](docs/TEME.md) |
 | Zakazivanje | pravljeno prvo za telefon: koraci sa trakom napretka, lepljiva traka sa cenom i dugmetom, izbor frizera i vremena sam vodi dalje |
 | Mapa | MapLibre + OpenFreeMap (bez API ključa i kolačića), u bojama teme, nazivi ulica na jeziku sajta |
@@ -163,6 +167,38 @@ zamenjeno: [docs/TEME.md](docs/TEME.md). Kod, slike i tekstovi tih sajtova nisu
 kopirani — teme ponavljaju dizajnerske odluke, napisane iznova. Fontovi se
 isporučuju sa sajta (`@fontsource`, bez Google Fonts poziva); fontovi bez
 ćirilice imaju rezervni font sa ćirilicom za rusku verziju.
+
+---
+
+## Delatnosti
+
+Delatnost se bira jednim redom u `salon.js` (`delatnost: 'fitness'`) i donosi
+gotov sadržaj: usluge sa cenama, tekstove početne i „O nama”, galeriju,
+pitanja, tim, za studije i raspored časova i članarine. Sve što klijent upiše u
+`salon.js` pobeđuje predložak. Na demo sajtu se delatnost menja u biraču u uglu
+(kartica „Delatnost”) ili adresom: `?delatnost=joga&tema=palma`.
+
+| Delatnost | Ključ | Grupni časovi |
+|---|---|---|
+| Frizerski salon, berbernica | `frizer`, `berbernica` | — |
+| Studio za nokte, kozmetički salon, salon lepote | `nokti`, `kozmetika`, `lepota` | — |
+| Pilates studio | `pilates` | da |
+| Fitness / personalni trening | `fitness` | da |
+| Joga studio | `joga` | da |
+| Masaža i spa | `masaza` | — (paketi) |
+| Fizioterapija | `fizioterapija` | da (škola kičme) |
+| Perionica, detailing, tehnički pregled, vulkanizer, auto servis | `perionica`, `detailing`, `tehnicki`, `vulkanizer`, `autoServis` | — |
+
+**Grupni časovi** (`src/lib/casovi.js`): usluga sa `grupni: true, kapacitet`,
+nedeljni `raspored` (dan, vreme, instruktor, sala) i `clanarine`. Sajt tada dobija
+stranicu „Raspored časova” (u meniju, sitemap-u i na početnoj), prijavu na čas u
+zakazivanju (umesto mreže vremena) i članarine na cenovniku; panel dobija
+„Grupni časovi” sa popunjenošću, prijavljenima i dolascima. Zauzetost mesta je u
+demou izmišljena — sa pravim API-jem dolazi iz kalendara.
+
+**Reči po delatnosti** (`src/i18n/delatnosti.js`): „Izaberite trenera”,
+„Studio potvrđuje termin”, SEO opisi — svaka delatnost kaže kako se zove osoba
+koja radi i mesto, pa fitnes sajt ne pominje frizere.
 
 ---
 

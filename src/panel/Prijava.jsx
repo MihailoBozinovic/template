@@ -5,7 +5,7 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { ArrowRight, Moon, ShieldCheck, Sun } from 'lucide-react';
-import { salon } from '../config/sajt.js';
+import { salon } from './salonPanela.js';
 import { BAZA } from '../lib/baza.js';
 import { javno } from '../lib/baza.js';
 import { ULOGE, usePanel } from './podaci/Skladiste.jsx';

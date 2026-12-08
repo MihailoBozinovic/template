@@ -24,6 +24,10 @@ import kozmetika from './kozmetika.js';
 import nokti from './nokti.js';
 import lepota from './lepota.js';
 import pilates from './pilates.js';
+import fitness from './fitness.js';
+import joga from './joga.js';
+import masaza from './masaza.js';
+import fizioterapija from './fizioterapija.js';
 import perionica from './perionica.js';
 import detailing from './detailing.js';
 import tehnicki from './tehnicki.js';
@@ -86,21 +90,78 @@ export const DELATNOSTI = {
         sifraDelatnosti: '9602',
         predlozak: lepota,
     },
+    /*
+     * STUDIJI ZA POKRET I TELO
+     *
+     * Pored individualnih termina imaju i GRUPNE ČASOVE: usluga sa
+     * `grupni: true` i `kapacitet`, nedeljni `raspored` (instruktor iz `tim`,
+     * sala) i `clanarine` za prikaz paketa na cenovniku (src/lib/casovi.js).
+     * Ovi predlošci nose i svoj `tim` — pri pregledu u biraču se prikazuju
+     * treneri i terapeuti, a ne frizeri iz salon.js.
+     */
     pilates: {
         /*
-         * Pilates radi SAMO sa individualnim terminima i duetima. Grupni čas
-         * sa kapacitetom i članarine ne postoje u sistemu — predložak ih zato
-         * nigde ne pominje, a u prodaji se to kaže na prvom sastanku.
+         * Mali pilates studio: individualni časovi i dueti na spravama, plus
+         * male grupe po rasporedu (reformer do 6, prostirka do 10, leđa do 8)
+         * i paketi. Na grupu se dolazi posle probnog časa sa procenom.
          */
-        naziv: { sr: 'Pilates i joga studio', en: 'Pilates & yoga studio', ru: 'Студия пилатеса и йоги' },
+        naziv: { sr: 'Pilates studio', en: 'Pilates studio', ru: 'Студия пилатеса' },
         opis: {
-            sr: 'Individualni časovi i dueti na spravama i prostirci',
-            en: 'One-to-one and duet sessions, equipment and mat',
-            ru: 'Индивидуальные и парные занятия',
+            sr: 'Individualni časovi, dueti i male grupe na spravama i prostirci',
+            en: 'One-to-one, duet and small-group classes, equipment and mat',
+            ru: 'Индивидуальные занятия и мини-группы на тренажёрах и ковриках',
         },
         schema: 'SportsActivityLocation',
         sifraDelatnosti: '9313',
         predlozak: pilates,
+    },
+    fitness: {
+        naziv: { sr: 'Fitnes studio', en: 'Fitness studio', ru: 'Фитнес-студия' },
+        opis: {
+            sr: 'Personalni trening, grupni časovi po rasporedu i ishrana',
+            en: 'Personal training, scheduled group classes and nutrition',
+            ru: 'Персональные тренировки, групповые занятия и питание',
+        },
+        schema: 'ExerciseGym',
+        sifraDelatnosti: '9313',
+        predlozak: fitness,
+    },
+    joga: {
+        naziv: { sr: 'Joga studio', en: 'Yoga studio', ru: 'Студия йоги' },
+        opis: {
+            sr: 'Grupni časovi po rasporedu, individualna joga i disanje',
+            en: 'Scheduled group classes, private yoga and breathwork',
+            ru: 'Групповые занятия, индивидуальная йога и дыхание',
+        },
+        schema: 'SportsActivityLocation',
+        sifraDelatnosti: '9313',
+        predlozak: joga,
+    },
+    masaza: {
+        naziv: { sr: 'Masaža i spa', en: 'Massage & spa', ru: 'Массаж и спа' },
+        opis: {
+            sr: 'Relaks i sportska masaža, rituali i tretmani za dvoje',
+            en: 'Relaxing and sports massage, rituals and treatments for two',
+            ru: 'Расслабляющий и спортивный массаж, ритуалы для двоих',
+        },
+        schema: 'DaySpa',
+        sifraDelatnosti: '9604',
+        predlozak: masaza,
+    },
+    fizioterapija: {
+        /*
+         * Zdravstvena delatnost — tekstovi ne obećavaju izlečenje, a pitanja
+         * kažu da uput nije potreban i da sveža povreda ide prvo kod lekara.
+         */
+        naziv: { sr: 'Fizioterapija', en: 'Physiotherapy', ru: 'Физиотерапия' },
+        opis: {
+            sr: 'Procena, terapije, rehabilitacija i grupa za zdravu kičmu',
+            en: 'Assessment, treatment, rehabilitation and a spine-care group',
+            ru: 'Диагностика, терапия, реабилитация и группа для спины',
+        },
+        schema: 'Physiotherapy',
+        sifraDelatnosti: '8690',
+        predlozak: fizioterapija,
     },
 
     /*

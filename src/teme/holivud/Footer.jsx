@@ -8,6 +8,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSajt } from '../../kontekst/Sajt.jsx';
 import { zaboraviPristanak } from '../../lib/pristanak.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { IkonaFacebook, IkonaInstagram, IkonaTikTok, cx } from '../../components/primitivi.jsx';
 import { RadnoVremeTabela, StatusOtvoreno, KarticePlacanja } from '../../components/delovi.jsx';
 import { HvJezici, VezaZakazi } from './Header.jsx';
@@ -38,11 +39,11 @@ const HvMreze = ({ className }) => {
 };
 
 const ListaStranica = () => {
-    const { t, p } = useSajt();
+    const { t, p, salon } = useSajt();
     return (
         <ul className="hv-footer-lista m-0 list-none p-0">
             <li><VezaZakazi className="hv-footer-link">{t.nav.zakazi}</VezaZakazi></li>
-            {STRANICE.map((k) => <li key={k}><Link to={p(k)} className="hv-footer-link">{t.nav[k]}</Link></li>)}
+            {saRasporedom(STRANICE, salon).map((k) => <li key={k}><Link to={p(k)} className="hv-footer-link">{t.nav[k]}</Link></li>)}
         </ul>
     );
 };

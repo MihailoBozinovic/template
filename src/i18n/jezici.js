@@ -21,6 +21,7 @@ export const PODRAZUMEVANI_JEZIK = 'sr';
 export const RUTE = {
     pocetna: { sr: '/', en: '/', ru: '/' },
     cenovnik: { sr: '/cenovnik', en: '/prices', ru: '/uslugi' },
+    raspored: { sr: '/raspored-casova', en: '/schedule', ru: '/raspisanie' },
     tim: { sr: '/tim', en: '/team', ru: '/komanda' },
     galerija: { sr: '/galerija', en: '/gallery', ru: '/galereya' },
     oNama: { sr: '/o-nama', en: '/about', ru: '/o-nas' },

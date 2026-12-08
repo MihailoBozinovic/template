@@ -5,7 +5,7 @@ import App from './App.jsx';
 import { BAZA, DOMEN, apsolutno } from './lib/baza.js';
 import { salon } from './config/sajt.js';
 import { TEME, resiTemu, cssTeme, atributiTeme } from './config/teme.js';
-import { metaStranice, headHtml, aktivniJezici, INDEKSIRANE } from './lib/seo.js';
+import { metaStranice, headHtml, aktivniJezici, INDEKSIRANE, SVE_STRANICE } from './lib/seo.js';
 import { putanja, jezikIzPutanje, kljucIzPutanje, SVI_JEZICI } from './i18n/jezici.js';
 import { SVE_RUTE } from './panel/meni.js';
 
@@ -23,4 +23,4 @@ export const render = (url) => {
 };
 
 export { SVE_RUTE };
-export { BAZA, DOMEN, apsolutno, salon, TEME, resiTemu, cssTeme, atributiTeme, aktivniJezici, INDEKSIRANE, putanja, metaStranice };
+export { BAZA, DOMEN, apsolutno, salon, TEME, resiTemu, cssTeme, atributiTeme, aktivniJezici, INDEKSIRANE, SVE_STRANICE, putanja, metaStranice };

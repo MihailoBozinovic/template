@@ -11,6 +11,7 @@ import { useSajt } from '../../kontekst/Sajt.jsx';
 import { kljucIzPutanje } from '../../i18n/jezici.js';
 import { javno } from '../../lib/baza.js';
 import { cx } from '../../components/primitivi.jsx';
+import { saRasporedom } from '../../lib/casovi.js';
 import { DugmeMenija, NavLinkovi, STAVKE_MENIJA, useMeni, useZakaziLink } from '../../components/Header.jsx';
 
 /** Link ili spoljni link — po onome što vrati useZakaziLink(). */
@@ -59,7 +60,7 @@ const IkonaZatvori = () => (
 
 /** Padajući maslinasti panel ispod headera; stavke centrirane, aktivna sa svetlom pozadinom. */
 const MeniMenhetn = ({ meni }) => {
-    const { t, p } = useSajt();
+    const { t, p, salon } = useSajt();
     const aktivna = kljucIzPutanje(useLocation().pathname);
     return (
         <div
@@ -70,7 +71,7 @@ const MeniMenhetn = ({ meni }) => {
         >
             <nav aria-label={t.nav.meni}>
                 <ul className="m-0 list-none px-0 pb-10 pt-12">
-                    {STAVKE_MENIJA.map((k) => (
+                    {saRasporedom(STAVKE_MENIJA, salon).map((k) => (
                         <li key={k}>
                             <Link to={p(k)} aria-current={aktivna === k ? 'page' : undefined} className="mh-meni-link" onClick={() => meni.setOtvoren(false)}>
                                 {t.nav[k]}
@@ -98,7 +99,7 @@ export default function HeaderMenhetn() {
                     </div>
                     <span className="mh-pregrada order-1" aria-hidden="true" />
                     <nav aria-label={t.nav.meni} className="hidden min-w-0 flex-1 items-center justify-center lg:order-2 lg:flex">
-                        <NavLinkovi stavke={STAVKE_MENIJA} className="gap-5" klasaLinka="link-nav mh-nav-link" />
+                        <NavLinkovi stavke={STAVKE_MENIJA} raspored={false} className="gap-5" klasaLinka="link-nav mh-nav-link" />
                     </nav>
                     <div className="order-2 flex min-w-0 flex-1 items-center justify-center lg:order-4 lg:flex-none lg:pl-7">
                         <PillZakazi />

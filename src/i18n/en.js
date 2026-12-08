@@ -1,6 +1,7 @@
 /* English — interface texts. Texts about the salon live in src/config/salon.js. */
 export default {
     nav: {
+        raspored: 'Class schedule', 
         pocetna: 'Home', cenovnik: 'Services & prices', tim: 'Team', galerija: 'Gallery', oNama: 'About',
         kontakt: 'Contact', pitanja: 'FAQ', zakazi: 'Book now', meni: 'Menu', zatvori: 'Close menu', jezik: 'Language',
     },
@@ -76,6 +77,19 @@ export default {
             email: 'E-mail', napomena: 'Note', izvor: 'Sent from the website',
         },
     },
+    casovi: {
+        nadnaslov: 'Group classes', naslov: 'Class schedule',
+        uvod: 'Pick a class and sign up online — the spot is yours as soon as the studio confirms by message.',
+        grupni: 'Group class', doOsoba: (n) => `up to ${n} people`, instruktor: 'Instructor', sala: 'Room', trajanje: 'Duration', svi: 'All classes',
+        mesta: (n) => (n === 1 ? '1 spot left' : `${n} spots left`),
+        pun: 'Full', poslednje: 'Last spot', prijaviSe: 'Sign up', listaCekanja: 'Waiting list',
+        ovaNedelja: 'This week', sledecaNedelja: 'Next week', nemaCasova: 'No classes on this day.', nedeljni: 'Weekly schedule',
+        nemaRasporeda: 'We work by individual appointments — pick a time that suits you.',
+        izaberiCas: 'Choose a class', prijavaNaCas: 'Class sign-up', samoJedan: 'A group class is booked on its own — make a separate booking for another service.',
+        clanarineNadnaslov: 'Memberships & packages', clanarineNaslov: 'Come regularly, pay less',
+        clanarineUvod: 'Memberships and packages are bought at the studio on your first visit. You still sign up for classes here, like everyone else.',
+        pitajte: 'Ask about a package', najpopularnije: 'Most popular', pogledajRaspored: 'See the schedule',
+    },
     footer: {
         zakaziNaslov: 'Ready for a new look?', navigacija: 'Pages', pravno: 'Legal', prava: 'All rights reserved.',
         pib: 'Tax ID (PIB)', mb: 'Company reg. no.', delatnost: 'Activity code', sediste: 'Registered office', nijePdv: 'Not VAT-registered', podesavanjaKolacica: 'Cookie settings',
@@ -90,6 +104,7 @@ export default {
     },
     nijePronadjeno: { naslov: 'Page not found', tekst: 'The address may have changed. Go back home or book an appointment.', pocetna: 'Back home' },
     seo: {
+        raspored: (s) => `Class schedule — ${s.naziv}`, rasporedOpis: (s) => `Weekly group class schedule at ${s.naziv}: times, instructors and free spots. Sign up online.`,
         pocetna: (s) => `${s.naziv} — hair salon & barbershop in ${s.grad}`,
         cenovnik: (s) => `Services & prices — ${s.naziv}`, cenovnikOpis: (s) => `${s.naziv} price list: haircuts, colour, highlights, hair care and barbering. Book online.`,
         tim: (s) => `Team — ${s.naziv}`, timOpis: (s) => `Meet the stylists and barbers at ${s.naziv} and book with your favourite.`,

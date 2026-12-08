@@ -12,6 +12,7 @@ import { useSajt } from '../../kontekst/Sajt.jsx';
 import { SVI_JEZICI, kljucIzPutanje, putanja } from '../../i18n/jezici.js';
 import { aktivniJezici } from '../../lib/seo.js';
 import { javno } from '../../lib/baza.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { cx } from '../../components/primitivi.jsx';
 import { DugmeMenija, useMeni, useZakaziLink } from '../../components/Header.jsx';
 import { Mreze } from '../../components/delovi.jsx';
@@ -96,6 +97,7 @@ const PalmaMeni = ({ meni }) => {
     const { t, p, salon } = useSajt();
     const { pathname } = useLocation();
     const aktivna = kljucIzPutanje(pathname);
+    const stavke = saRasporedom(STAVKE, salon);
     return (
         <div
             id="mobilni-meni"
@@ -108,14 +110,14 @@ const PalmaMeni = ({ meni }) => {
                     <li className="meni-stavka" style={{ '--i': 0 }}>
                         <ZakaziVeza className="p-meni-link" aria-current={aktivna === 'zakazivanje' ? 'page' : undefined}>{t.nav.zakazi}</ZakaziVeza>
                     </li>
-                    {STAVKE.map((k, i) => (
+                    {stavke.map((k, i) => (
                         <li key={k} className="meni-stavka" style={{ '--i': i + 1 }}>
                             <Link to={p(k)} className="p-meni-link" aria-current={aktivna === k ? 'page' : undefined}>{t.nav[k]}</Link>
                         </li>
                     ))}
                 </ul>
             </nav>
-            <div className="meni-stavka p-meni-dno" style={{ '--i': STAVKE.length + 1 }}>
+            <div className="meni-stavka p-meni-dno" style={{ '--i': stavke.length + 1 }}>
                 <div className="p-meni-red"><Mreze velicina={18} className="p-mreze" /></div>
                 <div className="p-meni-red flex items-center justify-between gap-4">
                     <Jezici />
@@ -148,7 +150,7 @@ export default function PalmaHeader() {
                         <nav aria-label={t.nav.meni} className="hidden xl:block">
                             <ul className="p-nav m-0 list-none p-0">
                                 <li><ZakaziVeza className="link-nav nadnaslov" aria-current={kljuc === 'zakazivanje' ? 'page' : undefined}>{t.nav.zakazi}</ZakaziVeza></li>
-                                {STAVKE.map((k) => (
+                                {saRasporedom(STAVKE, salon).map((k) => (
                                     <li key={k}><Link to={p(k)} className="link-nav nadnaslov" aria-current={kljuc === k ? 'page' : undefined}>{t.nav[k]}</Link></li>
                                 ))}
                             </ul>

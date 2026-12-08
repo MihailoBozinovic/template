@@ -10,6 +10,7 @@ import { CalendarPlus, ChevronDown, ChevronRight, Menu, Phone, X } from 'lucide-
 import { useSajt } from '../../kontekst/Sajt.jsx';
 import { kljucIzPutanje } from '../../i18n/jezici.js';
 import { javno } from '../../lib/baza.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { Dugme, cx } from '../../components/primitivi.jsx';
 import { DugmeMenija, useMeni, useZakaziLink } from '../../components/Header.jsx';
 import { IzborJezika, StatusOtvoreno } from '../../components/delovi.jsx';
@@ -92,7 +93,7 @@ const MegaMeni = ({ aktivna }) => {
 
 /** Mobilni meni: ceo ekran, belo, bez animacije; „Usluge” je harmonika. */
 const MobilniMeniIst = ({ meni }) => {
-    const { t, p } = useSajt();
+    const { t, p, salon } = useSajt();
     const { pathname } = useLocation();
     const T = useTekst();
     const zakazi = useZakaziLink();
@@ -105,7 +106,7 @@ const MobilniMeniIst = ({ meni }) => {
         <div id="mobilni-meni" className={cx('ist-meni fixed inset-0 z-40 flex-col overflow-y-auto bg-paper xl:hidden', meni.otvoren ? 'flex' : 'hidden')}>
             <nav aria-label={t.nav.meni} className="px-5 pb-10" style={{ paddingTop: 'calc(var(--header-h) + 4px)' }}>
                 <ul className="m-0 list-none p-0">
-                    {MENI.map((k) => (k === 'cenovnik' ? (
+                    {saRasporedom(MENI, salon).map((k) => (k === 'cenovnik' ? (
                         <li key={k}>
                             <div className="flex items-center gap-3">
                                 <Link to={p('cenovnik')} className="ist-meni-link" aria-current={aktivna === k ? 'page' : undefined}>{T.uslugeMeni}</Link>
@@ -186,10 +187,11 @@ export default function HeaderIst() {
                     {/* Desktop: nav uz desnu ivicu + dve pilule */}
                     <nav aria-label={t.nav.meni} className="ml-auto hidden h-full xl:block">
                         <ul className="m-0 flex h-full list-none items-center gap-6 p-0 min-[1440px]:gap-10">
-                            {NAV.map((k) => (k === 'cenovnik'
+                            {saRasporedom(NAV, salon).map((k) => (k === 'cenovnik'
                                 ? <MegaMeni key={k} aktivna={aktivna === k} />
                                 : (
-                                    <li key={k} className="flex h-full items-center">
+                                    /* „Raspored časova” staje u red tek od 1440 px; ispod je u meniju i footeru. */
+                                    <li key={k} className={cx('h-full items-center', k === 'raspored' ? 'hidden min-[1440px]:flex' : 'flex')}>
                                         <Link to={p(k)} aria-current={aktivna === k ? 'page' : undefined} className="ist-nav-link">{t.nav[k]}</Link>
                                     </li>
                                 )))}

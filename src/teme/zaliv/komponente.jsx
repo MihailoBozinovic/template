@@ -23,6 +23,7 @@ import { zaboraviPristanak } from '../../lib/pristanak.js';
 import { grupisanoRadnoVreme } from '../../lib/vreme.js';
 import { cena } from '../../lib/format.js';
 import { javno } from '../../lib/baza.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { tekstovi } from './tekstovi.js';
 import './tema.css';
 
@@ -349,7 +350,7 @@ export const Footer = () => {
                 <nav aria-label={tz.salon}>
                     <h2 className="naslov naslov-3 m-0">{tz.salon}</h2>
                     <ul className="zaliv-footer-tekst m-0 list-none p-0">
-                        {['oNama', 'kontakt', 'pitanja'].map((s) => (
+                        {saRasporedom(['oNama', 'kontakt', 'pitanja'], salon).map((s) => (
                             <li key={s}><Link to={p(s)} className="zaliv-link">{t.nav[s]}</Link></li>
                         ))}
                     </ul>

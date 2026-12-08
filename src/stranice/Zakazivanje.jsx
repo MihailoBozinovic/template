@@ -15,6 +15,7 @@ import { zabeleziDogadjaj } from '../lib/pristanak.js';
 import { Dugme, Foto, Kontejner, Nadnaslov, Naslov, cx } from '../components/primitivi.jsx';
 import ZaglavljeStranice from '../components/ZaglavljeStranice.jsx';
 import { KontaktDugmad, useNaKlijentu } from '../components/delovi.jsx';
+import { jeGrupna, terminiCasova } from '../lib/casovi.js';
 
 /*
  * ZAKAZIVANJE — pravljeno prvo za telefon (tu se najviše zakazuje):
@@ -143,6 +144,14 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
         const stilista = q.get('stilista');
         if (usluga && sveUsluge(salon).some((u) => u.id === usluga)) { nacrt.usluge = [usluga]; nacrt.korak = 'usluga'; nacrt.datum = null; nacrt.vreme = null; }
         if (stilista && salon.tim.some((r) => r.id === stilista)) nacrt.stilista = stilista;
+        // ?cas=usluga|datum|vreme — prijava na grupni čas sa rasporeda: čas je izabran, ide se na podatke.
+        const cas = q.get('cas');
+        if (cas) {
+            const [uId, d, v] = cas.split('|');
+            if (terminiCasova(salon, { od: d, dana: 1, uslugaId: uId }).some((x) => x.vreme === v && !x.pun)) {
+                Object.assign(nacrt, { usluge: [uId], datum: d, vreme: v, stilista: null, korak: 'podaci' });
+            }
+        }
         setS(nacrt);
         ucitano.current = true;
         return () => clearTimeout(tajmer.current);
@@ -157,8 +166,15 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
     const izabrane = s.usluge.map((id) => sve.find((u) => u.id === id)).filter(Boolean);
     const stilisti = izabrane.length ? stilistiZa(izabrane, salon) : salon.tim;
     const stilistaId = izabrane.length ? vazeciStilista(s.stilista, stilisti) : s.stilista;
-    const stilista = salon.tim.find((r) => r.id === stilistaId) ?? null;
-    const koraci = vidljiviKoraci(izabrane.length ? stilisti.length : 0);
+    // Grupni čas: vreme, instruktor i sala dolaze iz rasporeda — nema mreže vremena ni izbora frizera.
+    const grupna = izabrane.length === 1 && jeGrupna(izabrane[0]);
+    const casoviUsluge = useMemo(
+        () => (klijent && grupna ? terminiCasova(salon, { uslugaId: izabrane[0].id, dana: salon.zakazivanje.danaUnapred ?? 30 }) : []),
+        [klijent, grupna, salon, izabrane[0]?.id], // eslint-disable-line react-hooks/exhaustive-deps
+    );
+    const izabraniCas = grupna && s.datum && s.vreme ? casoviUsluge.find((x) => x.datum === s.datum && x.vreme === s.vreme) ?? null : null;
+    const stilista = grupna ? (izabraniCas?.instruktor ?? null) : (salon.tim.find((r) => r.id === stilistaId) ?? null);
+    const koraci = vidljiviKoraci(izabrane.length && !grupna ? stilisti.length : 0);
     const korak = dozvoljeniKorak(s.korak, { usluge: izabrane, datum: s.datum, vreme: s.vreme }, koraci);
     // Vozilo je izabrano još na cenovniku i pamti se za posetu; kod delatnosti
     // bez cena po vozilu ostaje null i ništa se ne menja.
@@ -179,7 +195,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
 
     // Na koraku „Termin”: ako dan nije izabran (ili više nema termina), izaberi prvi slobodan — vremena se vide odmah.
     useEffect(() => {
-        if (korak !== 'termin' || !klijent || !minuta) return;
+        if (grupna || korak !== 'termin' || !klijent || !minuta) return;
         if (s.datum && terminiPoDanu[s.datum]?.length) return;
         const prvi = dani.find((d) => terminiPoDanu[d]?.length);
         if (prvi) setS((x) => ({ ...x, datum: prvi, vreme: null }));
@@ -187,8 +203,13 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
 
     // Izabrani termin koji više ne postoji (drugi frizer, duža usluga) se briše.
     useEffect(() => {
+        if (grupna) return;
         if (s.vreme && s.datum && klijent && minuta && !terminiDana.includes(s.vreme)) setS((x) => ({ ...x, vreme: null }));
     }, [terminiPoDanu, s.datum]); // eslint-disable-line react-hooks/exhaustive-deps
+
+    useEffect(() => {
+        if (grupna && klijent && s.datum && s.vreme && casoviUsluge.length && !izabraniCas) setS((x) => ({ ...x, datum: null, vreme: null }));
+    }, [grupna, klijent, casoviUsluge]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const postavi = (izmena) => setS((x) => ({ ...x, ...izmena }));
     const naVrh = () => {
@@ -230,8 +251,10 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
         const ima = s.usluge.includes(u.id);
         let nove = ima ? s.usluge.filter((x) => x !== u.id) : [...s.usluge, u.id];
         if (!ima && maks === 1) nove = [u.id];
+        // Grupni čas ne ide u paru sa drugom uslugom (ni obrnuto) — prijava je za jedan čas.
+        if (!ima && (jeGrupna(u) || izabrane.some(jeGrupna))) nove = [u.id];
         if (nove.length > maks) return;
-        postavi({ usluge: nove, vreme: null });
+        postavi({ usluge: nove, vreme: null, ...(jeGrupna(u) ? { datum: null, stilista: null } : {}) });
     };
 
     const nazivUsluge = (u) => tx(u.naziv);
@@ -239,7 +262,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
     const datumTekst = s.datum ? `${t.dani.dugo[danUNedelji(s.datum)]}, ${datumDugo(s.datum, t, jezik)}` : '';
     const poruka = () => tekstPoruke({
         izabrane, stilista: stilista?.ime ?? null, datumTekst, vreme: s.vreme, podaci: s.podaci, nazivUsluge, cenaTekst, trajanjeTekst: trajanje(minuta, jezik),
-    }, t);
+    }, t) + (izabraniCas ? `\n${t.casovi.grupni}${izabraniCas.sala ? ` · ${tx(izabraniCas.sala)}` : ''}` : '');
 
     const posalji = async () => {
         const tekst = poruka();
@@ -248,6 +271,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
             usluge: izabrane.map((u) => ({ id: u.id, naziv: nazivUsluge(u), trajanje: trajanjeZa(u, vozilo), cena: cenaZa(u, vozilo), cenaOd: cenaJeOd(u, vozilo) })),
             stilista: stilista ? { id: stilista.id, ime: stilista.ime } : null,
             datum: s.datum, vreme: s.vreme, trajanje: minuta, ukupno: ukupnaCena(izabrane, vozilo),
+            ...(izabraniCas ? { grupniCas: { kljuc: izabraniCas.kljuc, sala: tx(izabraniCas.sala), kapacitet: izabraniCas.kapacitet } } : {}),
             ...(vozilo ? { vozilo } : {}),
             ime: s.podaci.ime.trim(), telefon: normalizujTelefon(s.podaci.telefon), email: s.podaci.email.trim() || null,
             napomena: s.podaci.napomena.trim() || null, jezik, saglasnost: true, poslato: new Date().toISOString(),
@@ -297,7 +321,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
                 <div className="kartica mt-10 space-y-2 p-6 text-sm">
                     <p className="m-0 font-medium">{izabrane.map(nazivUsluge).join(', ')}</p>
                     <p className="m-0 opacity-75">{datumTekst} · {s.vreme} · {trajanje(minuta, jezik)}</p>
-                    <p className="m-0 opacity-75">{stilista?.ime ?? z.biloKo}</p>
+                    <p className="m-0 opacity-75">{stilista?.ime ?? z.biloKo}{izabraniCas?.sala ? ` · ${tx(izabraniCas.sala)}` : ''}</p>
                 </div>
                 <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
                     <Dugme onClick={kalendar} varijanta="sekundarno" strelica={false}><Calendar size={16} /> {z.dodajUKalendar}</Dugme>
@@ -415,7 +439,9 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
                                                         <span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true" />{trajanje(u.trajanje, jezik)}</span>
                                                         <span aria-hidden="true">·</span>
                                                         <span className="tabular-nums">{cenaJeOd(u, vozilo) && `${t.opste.od} `}{cena(cenaZa(u, vozilo), jezik)}</span>
+                                                        {jeGrupna(u) && <><span aria-hidden="true">·</span><span>{t.casovi.grupni} · {t.casovi.doOsoba(u.kapacitet ?? 10)}</span></>}
                                                     </span>
+                                                    {jeGrupna(u) && izabrana && <span className="mt-1.5 block text-xs opacity-60">{t.casovi.samoJedan}</span>}
                                                 </span>
                                                 <Kvacica ukljucena={izabrana} okrugla={maks === 1} />
                                             </button>
@@ -462,7 +488,47 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
             </div>
         ),
 
-        termin: (
+        termin: grupna ? (
+            <div>
+                <h2 className="naslov naslov-3 m-0 md:naslov-2">{t.casovi.izaberiCas}</h2>
+                <p className="m-0 mt-2 text-sm opacity-70">{nazivUsluge(izabrane[0])} · {trajanje(minuta, jezik)} · {t.casovi.doOsoba(izabrane[0].kapacitet ?? 10)}</p>
+                {!klijent && <div className="h-40" />}
+                {klijent && !casoviUsluge.length && <p className="m-0 mt-6 opacity-70">{z.nemaTermina}</p>}
+                <div className="mt-6 space-y-6">
+                    {[...new Set(casoviUsluge.map((x) => x.datum))].slice(0, Math.ceil(brojDana / 2)).map((d) => (
+                        <section key={d} aria-label={`${t.dani.dugo[danUNedelji(d)]}, ${datumDugo(d, t, jezik)}`}>
+                            <p className="nadnaslov m-0 mb-2.5 opacity-70">{oznakaDana(d)} · {datumDugo(d, t, jezik)}</p>
+                            <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+                                {casoviUsluge.filter((x) => x.datum === d).map((x) => {
+                                    const izabran = s.datum === x.datum && s.vreme === x.vreme;
+                                    return (
+                                        <li key={x.kljuc}>
+                                            <button
+                                                type="button"
+                                                aria-pressed={izabran}
+                                                disabled={x.pun}
+                                                onClick={() => izaberiIDalje({ datum: x.datum, vreme: x.vreme }, 'termin')}
+                                                className={cx('kartica flex w-full items-center gap-4 px-4 py-3.5 text-left transition-all duration-200 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-40', izabran ? '!border-brand shadow-[0_0_0_1px_rgb(var(--c-brand))]' : 'hover:!border-ink/35')}
+                                            >
+                                                <span className="w-14 shrink-0 text-xl tabular-nums">{x.vreme}</span>
+                                                <span className="min-w-0 flex-1 text-sm">
+                                                    <span className="block opacity-80">{x.instruktor?.ime}{x.sala ? ` · ${tx(x.sala)}` : ''}</span>
+                                                    <span className="mt-0.5 block font-medium">{x.pun ? t.casovi.pun : x.slobodno === 1 ? t.casovi.poslednje : t.casovi.mesta(x.slobodno)}</span>
+                                                </span>
+                                                <Kvacica ukljucena={izabran} />
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </section>
+                    ))}
+                    {klijent && new Set(casoviUsluge.map((x) => x.datum)).size > Math.ceil(brojDana / 2) && (
+                        <button type="button" onClick={() => setBrojDana((b) => b + 14)} className="cip">{z.prikaziJos}</button>
+                    )}
+                </div>
+            </div>
+        ) : (
             <div>
                 <h2 className="naslov naslov-3 m-0 md:naslov-2">{z.terminNaslov}</h2>
                 <p className="m-0 mt-2 text-sm opacity-70">{trajanje(minuta, jezik)} · {stilista ? stilista.ime : z.biloKo}</p>
@@ -589,7 +655,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
                     {[
                         ['usluga', z.poruka.usluge, izabrane.map(nazivUsluge).join(', ')],
                         ...(koraci.includes('stilista') ? [['stilista', z.poruka.stilista, stilista?.ime ?? z.biloKo]] : []),
-                        ['termin', z.poruka.termin, `${datumTekst} · ${s.vreme}`],
+                        ['termin', z.poruka.termin, `${datumTekst} · ${s.vreme}${izabraniCas ? ` · ${izabraniCas.instruktor?.ime ?? ''}${izabraniCas.sala ? `, ${tx(izabraniCas.sala)}` : ''}` : ''}`],
                         ['podaci', z.poruka.ime, `${s.podaci.ime} · ${s.podaci.telefon}${s.podaci.email ? ` · ${s.podaci.email}` : ''}`],
                     ].map(([k, oznaka, vrednost]) => (
                         <div key={k} className="flex items-start justify-between gap-4 p-4 md:p-5" style={{ borderColor: 'rgb(var(--c-linija) / .1)' }}>
@@ -623,7 +689,7 @@ function Carobnjak({ salon, t, z, tx, jezik, p }) {
     const prvi = koraci.indexOf(korak) === 0;
     let natpis = t.opste.dalje;
     if (korak === 'usluga' && !izabrane.length) natpis = z.izaberiUslugu;
-    else if (korak === 'termin' && !s.vreme) natpis = z.izaberiVreme;
+    else if (korak === 'termin' && !s.vreme) natpis = grupna ? t.casovi.izaberiCas : z.izaberiVreme;
     const glavnoDugme = korak === 'potvrda' ? (
         <Dugme onClick={posalji} disabled={slanje.stanje === 'salje'} className="w-full !px-4 lg:w-auto">{slanje.stanje === 'salje' ? z.saljem : dugmePosalji}</Dugme>
     ) : (

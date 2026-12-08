@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { useSajt } from '../kontekst/Sajt.jsx';
 import { kljucIzPutanje } from '../i18n/jezici.js';
 import { javno } from '../lib/baza.js';
+import { saRasporedom } from '../lib/casovi.js';
 import { Dugme, cx } from './primitivi.jsx';
 import { IzborJezika, KontaktDugmad, Mreze, StatusOtvoreno } from './delovi.jsx';
 
@@ -45,14 +46,20 @@ export const Logo = ({ veliki = false, className }) => {
     );
 };
 
-export const NavLinkovi = ({ className, onKlik, stavke = STAVKE, klasaLinka = 'link-nav nadnaslov inline-flex min-h-[2.5rem] items-center whitespace-nowrap' }) => {
-    const { t, p } = useSajt();
+/**
+ * Linkovi menija. „Raspored časova” se ubacuje posle cenovnika kad delatnost
+ * ima grupne časove; `raspored={false}` ga izostavlja (uzak desktop meni), a
+ * `klasaRasporeda` ga npr. krije dok nema mesta ('hidden xl:block').
+ */
+export const NavLinkovi = ({ className, onKlik, stavke = STAVKE, raspored = true, klasaRasporeda, klasaLinka = 'link-nav nadnaslov inline-flex min-h-[2.5rem] items-center whitespace-nowrap' }) => {
+    const { t, p, salon } = useSajt();
     const { pathname } = useLocation();
     const aktivna = kljucIzPutanje(pathname);
+    const lista = raspored ? saRasporedom(stavke, salon) : stavke;
     return (
         <ul className={cx('grupa-linkova m-0 flex list-none items-center p-0', className)}>
-            {stavke.map((k) => (
-                <li key={k}>
+            {lista.map((k) => (
+                <li key={k} className={k === 'raspored' ? klasaRasporeda : undefined}>
                     <Link to={p(k)} onClick={onKlik} aria-current={aktivna === k ? 'page' : undefined} className={klasaLinka}>
                         {t.nav[k]}
                     </Link>
@@ -132,7 +139,7 @@ export const DugmeMenija = ({ meni, className, ikonaOtvori, ikonaZatvori, kontro
  * `className` menja izgled panela, `klasaLinka` izgled stavki.
  */
 export const MobilniMeni = ({ meni, className, klasaLinka = 'naslov naslov-2 block py-1.5', dodatak = true, id = 'mobilni-meni' }) => {
-    const { t, p } = useSajt();
+    const { t, p, salon } = useSajt();
     const zakazi = useZakaziLink();
     return (
         <div
@@ -145,7 +152,7 @@ export const MobilniMeni = ({ meni, className, klasaLinka = 'naslov naslov-2 blo
             <div className="flex flex-1 flex-col overflow-y-auto px-6 pb-10 pt-28">
                 <nav aria-label={t.nav.meni}>
                     <ul className="m-0 list-none space-y-1 p-0">
-                        {STAVKE_MENIJA.map((k, i) => (
+                        {saRasporedom(STAVKE_MENIJA, salon).map((k, i) => (
                             <li key={k} className="meni-stavka" style={{ '--i': i }}>
                                 <Link to={p(k)} className={klasaLinka}>{t.nav[k]}</Link>
                             </li>
@@ -200,7 +207,7 @@ export default function Header() {
                         <>
                             <Logo veliki={velikiLogo} />
                             <nav aria-label={t.nav.meni} className="hidden flex-1 justify-center lg:flex">
-                                <NavLinkovi className={tema.header.posleSkrola === 'brand' || tema.pokret.linkHover === 'pozadina' ? 'gap-0 xl:gap-1' : 'gap-5 xl:gap-7'} />
+                                <NavLinkovi klasaRasporeda="hidden xl:block" className={tema.header.posleSkrola === 'brand' || tema.pokret.linkHover === 'pozadina' ? 'gap-0 xl:gap-1' : 'gap-5 xl:gap-7'} />
                             </nav>
                         </>
                     )}

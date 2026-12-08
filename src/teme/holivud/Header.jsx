@@ -15,6 +15,7 @@ import { useSajt } from '../../kontekst/Sajt.jsx';
 import { SVI_JEZICI, kljucIzPutanje, putanja } from '../../i18n/jezici.js';
 import { aktivniJezici } from '../../lib/seo.js';
 import { javno } from '../../lib/baza.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { cx } from '../../components/primitivi.jsx';
 import { STAVKE, DugmeMenija, MobilniMeni, useMeni, useSkrol, useZakaziLink } from '../../components/Header.jsx';
 import { useTekstovi } from './tekstovi.js';
@@ -121,7 +122,7 @@ export default function Header() {
                     <nav aria-label={t.nav.meni} className="hidden flex-1 min-[1200px]:block">
                         <ul className="hv-nav m-0 list-none p-0">
                             <li><VezaZakazi className="hv-nav-link">{t.nav.zakazi}</VezaZakazi></li>
-                            {STAVKE.map((k) => (
+                            {saRasporedom(STAVKE, salon).map((k) => (
                                 <li key={k}>
                                     <Link to={p(k)} aria-current={kljuc === k ? 'page' : undefined} className="hv-nav-link">{t.nav[k]}</Link>
                                 </li>

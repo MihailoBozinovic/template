@@ -8,6 +8,8 @@ import IzborVozila, { procitajVozilo } from '../components/IzborVozila.jsx';
 import { Kontejner, Pojava, Sekcija, cx } from '../components/primitivi.jsx';
 import ZaglavljeStranice from '../components/ZaglavljeStranice.jsx';
 import { useZakaziLink } from '../components/Header.jsx';
+import Clanarine from '../components/Clanarine.jsx';
+import { imaCasove, jeGrupna } from '../lib/casovi.js';
 
 const FILTERI = ['svi', 'zene', 'muskarci', 'deca'];
 
@@ -75,14 +77,19 @@ export default function Cenovnik() {
                                             <div>
                                                 <h3 className="m-0 text-lg font-medium" style={{ fontFamily: 'var(--font-tekst)' }}>{tx(u.naziv)}</h3>
                                                 {u.opis && <p className="m-0 mt-1 text-sm leading-relaxed opacity-70">{tx(u.opis)}</p>}
-                                                <p className="nadnaslov m-0 mt-3 inline-flex items-center gap-1.5 opacity-70"><Clock size={13} aria-hidden="true" /> {trajanje(trajanjeZa(u, vozilo), jezik)}</p>
+                                                <p className="nadnaslov m-0 mt-3 inline-flex flex-wrap items-center gap-x-3 gap-y-1 opacity-70">
+                                                    <span className="inline-flex items-center gap-1.5"><Clock size={13} aria-hidden="true" /> {trajanje(trajanjeZa(u, vozilo), jezik)}</span>
+                                                    {jeGrupna(u) && <span>{t.casovi.grupni} · {t.casovi.doOsoba(u.kapacitet ?? 10)}</span>}
+                                                </p>
                                             </div>
                                             <div className="flex flex-col items-end justify-between gap-3 text-right">
                                                 <p className="m-0 whitespace-nowrap text-lg tabular-nums">
                                                     {cenaJeOd(u, vozilo) && <span className="mr-1 text-sm opacity-70">{t.opste.od}</span>}
                                                     {cena(cenaZa(u, vozilo), jezik)}
                                                 </p>
-                                                {l ? (
+                                                {jeGrupna(u) && imaCasove(salon) ? (
+                                                    <Link to={p('raspored')} className={cx('cip !py-1.5')}>{t.casovi.pogledajRaspored}</Link>
+                                                ) : l ? (
                                                     <Link to={l} className={cx('cip !py-1.5')}>{t.cenovnik.zakazi}</Link>
                                                 ) : (
                                                     <a {...zakazi} className="cip !py-1.5">{t.cenovnik.zakazi}</a>
@@ -97,6 +104,7 @@ export default function Cenovnik() {
                     <p className="nadnaslov m-0 opacity-70">{salon.firma.pdvObveznik ? t.cenovnik.pdvDa : t.cenovnik.pdvNe}</p>
                 </Kontejner>
             </Sekcija>
+            <Clanarine className="!pt-0" />
         </>
     );
 }

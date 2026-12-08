@@ -21,7 +21,7 @@ import { DELATNOSTI, PODRAZUMEVANA_DELATNOST } from './delatnosti/index.js';
 export { DELATNOSTI };
 
 /** Polja koja pripadaju delatnosti (pri pregledu druge ne važe izmene iz salon.js). */
-const SADRZAJ = ['naziv', 'kratkiNaziv', 'slogan', 'opis', 'izborVozila', 'kategorije', 'galerija', 'pocetna', 'oNama', 'recenzije', 'brendovi', 'poklonVaucer', 'pitanja', 'placanje'];
+const SADRZAJ = ['naziv', 'kratkiNaziv', 'slogan', 'opis', 'izborVozila', 'kategorije', 'galerija', 'pocetna', 'oNama', 'recenzije', 'brendovi', 'poklonVaucer', 'pitanja', 'placanje', 'raspored', 'clanarine'];
 const PO_POLJIMA = ['pocetna', 'oNama', 'zakazivanje', 'recenzije', 'poklonVaucer', 'izborVozila'];
 
 const jeObjekat = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -45,8 +45,12 @@ export const sastaviSalon = (delatnost = podesavanja.delatnost) => {
     const id = idDelatnosti(delatnost);
     const d = DELATNOSTI[id];
     const pregledDruge = id !== idDelatnosti(podesavanja.delatnost);
+    // Tim pripada klijentu, ali predložak koji ima svoj tim (treneri, terapeuti)
+    // pri pregledu druge delatnosti pokazuje njega — frizeri u fitnes demou ne idu.
+    // Isto za radno vreme: teretana sa časom u 7h ne radi od 9h kao demo salon.
+    const sadrzaj = [...SADRZAJ, ...['tim', 'radnoVreme'].filter((k) => d.predlozak[k])];
     const vlastito = pregledDruge
-        ? Object.fromEntries(Object.entries(podesavanja).filter(([k]) => !SADRZAJ.includes(k)))
+        ? Object.fromEntries(Object.entries(podesavanja).filter(([k]) => !sadrzaj.includes(k)))
         : podesavanja;
 
     const rez = { tim: [], obavestenje: {}, ...d.predlozak };

@@ -7,6 +7,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useSajt } from '../../kontekst/Sajt.jsx';
 import { zaboraviPristanak } from '../../lib/pristanak.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { kljucIzPutanje } from '../../i18n/jezici.js';
 import { Kontejner, cx } from '../../components/primitivi.jsx';
 import { IzborJezika, KarticePlacanja } from '../../components/delovi.jsx';
@@ -46,7 +47,7 @@ export default function FooterMenhetn() {
                         </Kolona>
                     )}
                     <Kolona as="nav" naslov={tt.stranice} aria-label={t.footer.navigacija}>
-                        {['cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'].map((kl) => (
+                        {saRasporedom(['cenovnik', 'tim', 'galerija', 'oNama', 'kontakt', 'pitanja'], salon).map((kl) => (
                             <li key={kl}><Link to={p(kl)} className="mh-footer-link">{t.nav[kl]}</Link></li>
                         ))}
                     </Kolona>

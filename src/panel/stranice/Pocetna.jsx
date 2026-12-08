@@ -13,7 +13,8 @@ import { danas as danasF, danUNedelji, datumKratko, datumSaDanomDugo, dodajDane,
 import { Avatar, Dugme, Kartica, Merac, MrezaPlocica, NACINI_PLACANJA, Prazno, StatPlocica, ZaglavljeStrane, cx } from '../ui.jsx';
 import { NaslaganaTraka, RangLista, TrendGrafikon } from '../grafikoni.jsx';
 import { RedTermina, useTermini } from '../termini.jsx';
-import { RASPORED_MENIJA, STAVKE } from '../meni.js';
+import { RASPORED_MENIJA, STAVKE, vidljivaStavka } from '../meni.js';
+import { salon as salonPanela } from '../salonPanela.js';
 import { P, pozdrav } from '../Ljuska.jsx';
 
 const ime = (s) => s?.split(' ')[0] ?? '';
@@ -75,6 +76,30 @@ function KoRadiDanas() {
                                 slobodno {uSate(slobodno.od)}
                             </button>
                         )}
+                    </li>
+                ))}
+            </ul>
+        </Kartica>
+    );
+}
+
+/* ── Grupni časovi danas (fitness, joga, pilates…) ── */
+function CasoviDanas() {
+    const { podaci } = usePanel();
+    const indeks = useIndeksi();
+    const d = danasF();
+    const lista = (podaci.casovi ?? []).filter((c) => c.datum === d && !c.otkazan).sort((a, b) => a.od - b.od);
+    if (!(podaci.casovi ?? []).length) return null;
+    return (
+        <Kartica naslov="Grupni časovi danas" opis={lista.length ? `${lista.length} časova · ${lista.reduce((s, c) => s + c.prijave.length, 0)} prijava` : 'Danas nema časova'} akcije={<Dugme varijanta="tiho" velicina="sm" to={`${P}/casovi`}>Raspored</Dugme>} telo="p-2">
+            <ul>
+                {lista.map((c) => (
+                    <li key={c.id} className="flex items-center gap-3 rounded-xl px-3 py-2.5">
+                        <span className="w-[44px] shrink-0 text-right text-sm font-semibold tabularno">{uSate(c.od)}</span>
+                        <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-medium">{indeks.usluga[c.uslugaId]?.naziv}</span>
+                            <span className="mt-1 flex items-center gap-2"><Merac vrednost={c.prijave.length / c.kapacitet} oznaka="Popunjenost" /><span className="shrink-0 text-[12px] font-semibold tabularno">{c.prijave.length}/{c.kapacitet}</span></span>
+                        </span>
                     </li>
                 ))}
             </ul>
@@ -173,7 +198,7 @@ function BrziPristup() {
                     <div key={g.id}>
                         <div className="mb-2 text-[11px] font-semibold uppercase tracking-[.08em] text-p-tiho">{g.naziv}</div>
                         <ul className="space-y-0.5">
-                            {g.stavke.map((k) => { const st = STAVKE[k]; const I = st.ikona; return (
+                            {g.stavke.filter((k) => vidljivaStavka(k, salonPanela)).map((k) => { const st = STAVKE[k]; const I = st.ikona; return (
                                 <li key={k}><Link to={`${P}/${st.ruta}`} className="-mx-2 flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[13.5px] hover:bg-p-meko"><I className="h-4 w-4 text-p-tiho" aria-hidden="true" />{st.naziv}</Link></li>
                             ); })}
                         </ul>
@@ -272,6 +297,7 @@ export default function Pocetna() {
             <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
                 <TerminiDanas />
                 <div className="flex min-w-0 flex-col gap-4">
+                    <CasoviDanas />
                     <KoRadiDanas />
                     <ZahteviNaCekanju />
                 </div>

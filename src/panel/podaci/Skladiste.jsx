@@ -9,7 +9,7 @@
  * menja: stranice čitaju `usePanel()` i zovu `dodaj / izmeni / obrisi`.
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { salon } from '../../config/sajt.js';
+import { salon } from '../salonPanela.js';
 import { napraviPodatke, VERZIJA_PODATAKA } from './generator.js';
 import { danas as danasDatum } from '../format.js';
 
@@ -22,7 +22,8 @@ const pisi = (k, v) => { try { v == null ? localStorage.removeItem(k) : localSto
 
 const pocetniPodaci = () => {
     const sacuvano = citaj(KLJUC);
-    if (sacuvano?.verzija === VERZIJA_PODATAKA && sacuvano.datum === danasDatum()) return sacuvano;
+    // Nova verzija podataka, novi dan ili druga delatnost u biraču → podaci iznova.
+    if (sacuvano?.verzija === VERZIJA_PODATAKA && sacuvano.datum === danasDatum() && sacuvano.delatnost === salon.delatnost) return sacuvano;
     return napraviPodatke(salon);
 };
 

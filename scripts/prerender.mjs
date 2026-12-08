@@ -20,7 +20,7 @@ const dist = path.join(koren, 'dist');
 const ssr = path.join(koren, '.ssr');
 
 const server = await import(pathToFileURL(path.join(ssr, 'entry-server.js')).href);
-const { render, salon, TEME, resiTemu, cssTeme, atributiTeme, aktivniJezici, INDEKSIRANE, putanja, BAZA, apsolutno } = server;
+const { render, salon, TEME, resiTemu, cssTeme, atributiTeme, aktivniJezici, INDEKSIRANE, SVE_STRANICE, putanja, BAZA, apsolutno } = server;
 
 // Ikone i manifest pravi ovaj skript, pa im Vite ne zna za podfolder — dodaje se ovde.
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -59,7 +59,7 @@ const upisi = (url, sadrzaj) => {
 const jezici = aktivniJezici();
 let broj = 0;
 for (const j of jezici) {
-    for (const kljuc of INDEKSIRANE) {
+    for (const kljuc of SVE_STRANICE ?? INDEKSIRANE) {
         const url = putanja(kljuc, j);
         upisi(url, strana(url));
         broj++;

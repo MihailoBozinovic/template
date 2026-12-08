@@ -8,9 +8,9 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
     Bell, CalendarPlus, ChevronDown, ChevronsLeft, ChevronsRight, ExternalLink, LogOut, Menu, Moon, RotateCcw, Search, Sun, UserCircle2, X, ArrowRightLeft,
 } from 'lucide-react';
-import { salon } from '../config/sajt.js';
+import { salon } from './salonPanela.js';
 import { BAZA } from '../lib/baza.js';
-import { RASPORED_MENIJA, STAVKE } from './meni.js';
+import { RASPORED_MENIJA, STAVKE, vidljivaStavka } from './meni.js';
 import { ULOGE, usePanel, useIndeksi, imeKlijenta } from './podaci/Skladiste.jsx';
 import { useTermini } from './termini.jsx';
 import { Avatar, Dugme, cx } from './ui.jsx';
@@ -55,7 +55,7 @@ function Meni({ sklopljen, onIzbor }) {
                         {sklopljen && !g.fiksno && <div className="mx-3 my-2 h-px bg-white/10" />}
                         {otvoreno && (
                             <ul className="space-y-0.5">
-                                {g.stavke.map((kljuc) => {
+                                {g.stavke.filter((k) => vidljivaStavka(k, salon)).map((kljuc) => {
                                     const st = STAVKE[kljuc];
                                     const Ikona = st.ikona;
                                     const broj = st.znacka ? znacke[st.znacka] : 0;
@@ -90,7 +90,7 @@ const Logo = ({ sklopljen }) => (
         {!sklopljen && (
             <span className="min-w-0 leading-tight">
                 <span className="block truncate text-[15px] font-semibold text-white">{salon.naziv}</span>
-                <span className="block text-[11.5px] text-p-sidebarink/55">Panel salona</span>
+                <span className="block truncate text-[11.5px] text-p-sidebarink/55">Panel · {salon.delatnostInfo?.naziv?.sr ?? 'salon'}</span>
             </span>
         )}
     </Link>
@@ -113,7 +113,7 @@ function Pretraga() {
 
     const rezultati = useMemo(() => {
         const s = q.trim().toLowerCase();
-        const stranice = (RASPORED_MENIJA[sesija.uloga] ?? []).flatMap((g) => g.stavke).map((k) => STAVKE[k]).filter((st) => !s || `${st.naziv} ${st.opis}`.toLowerCase().includes(s)).slice(0, s ? 6 : 8);
+        const stranice = (RASPORED_MENIJA[sesija.uloga] ?? []).flatMap((g) => g.stavke).filter((k) => vidljivaStavka(k, salon)).map((k) => STAVKE[k]).filter((st) => !s || `${st.naziv} ${st.opis}`.toLowerCase().includes(s)).slice(0, s ? 6 : 8);
         const klijenti = s.length >= 2 && sesija.uloga !== 'zaposleni'
             ? podaci.klijenti.filter((k) => `${k.ime} ${k.prezime} ${k.telefon.replace(/\s/g, '')}`.toLowerCase().includes(s.replace(/\s+/g, s.match(/\d/) ? '' : ' '))).slice(0, 6) : [];
         const termin = /^#?\d{4,}$/.test(s) ? podaci.termini.find((t) => String(t.id) === s.replace('#', '')) : null;

@@ -11,6 +11,7 @@ import { Send } from 'lucide-react';
 import { useSajt } from '../../kontekst/Sajt.jsx';
 import { kljucIzPutanje } from '../../i18n/jezici.js';
 import { zaboraviPristanak } from '../../lib/pristanak.js';
+import { saRasporedom } from '../../lib/casovi.js';
 import { IkonaFacebook, IkonaInstagram, IkonaTikTok, Kontejner, cx } from '../../components/primitivi.jsx';
 import { IzborJezika, KarticePlacanja } from '../../components/delovi.jsx';
 import { useZakaziLink } from '../../components/Header.jsx';
@@ -90,7 +91,7 @@ export default function FooterIst() {
                     <nav aria-label={t.footer.navigacija}>
                         <h2 className="ist-footer-naslov m-0">{t.nav.meni}</h2>
                         <ul className="ist-footer-meni m-0 mt-[18px] list-none p-0">
-                            {MENI.map((kl) => (
+                            {saRasporedom(MENI, salon).map((kl) => (
                                 <li key={kl}><Link to={p(kl)} className="ist-footer-link" aria-current={aktivna === kl ? 'page' : undefined}>{t.nav[kl]}</Link></li>
                             ))}
                             <li>{zakazi.to ? <Link to={zakazi.to} className="ist-footer-link">{t.nav.zakazi}</Link> : <a {...zakazi} className="ist-footer-link">{t.nav.zakazi}</a>}</li>
