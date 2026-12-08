@@ -104,13 +104,13 @@ export default {
             usluge: ['reformer', 'grupe', 'procena'], radniDani: [],
         },
         {
-            id: 'mina', ime: 'Mina Stanković', slika: '/slike/pilates-tim-2.webp', instagram: '',
+            id: 'mina', ime: 'Mina Stanković', slika: '/slike/tim-2.webp', instagram: '',
             uloga: { sr: 'Instruktorka · prostirka i trudnice', en: 'Instructor · mat & prenatal' },
             opis: { sr: 'Vodi grupe na prostirci, pilates za trudnice i oporavak posle porođaja.', en: 'Runs the mat groups, prenatal pilates and postnatal recovery.' },
             usluge: ['prostirka', 'grupe', 'procena'], radniDani: [],
         },
         {
-            id: 'filip', ime: 'Filip Kovač', slika: '/slike/pilates-tim-3.webp', instagram: '',
+            id: 'filip', ime: 'Filip Kovač', slika: '/slike/tim-3.webp', instagram: '',
             uloga: { sr: 'Instruktor · leđa i procena', en: 'Instructor · back care & assessment' },
             opis: { sr: 'Kineziterapeut po struci. Radi procene držanja i vodi pilates za leđa.', en: 'An exercise therapist by training. He does the posture assessments and runs pilates for back care.' },
             usluge: ['reformer', 'grupe', 'procena'], radniDani: [],

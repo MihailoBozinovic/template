@@ -140,7 +140,6 @@ export default {
     galerija: [
         { slika: '/slike/fizioterapija-galerija-01.webp', kategorija: 'terapije', opis: { sr: 'Manuelna terapija vrata', en: 'Manual therapy for the neck' } },
         { slika: '/slike/fizioterapija-galerija-02.webp', kategorija: 'rehabilitacija', opis: { sr: 'Vežbe posle operacije kolena', en: 'Exercises after knee surgery' } },
-        { slika: '/slike/fizioterapija-galerija-03.webp', kategorija: '', opis: { sr: 'Sala za vežbe', en: 'The exercise room' } },
         { slika: '/slike/fizioterapija-galerija-04.webp', kategorija: 'pregled', opis: { sr: 'Procena pokreta ramena', en: 'Assessing shoulder movement' } },
         { slika: '/slike/fizioterapija-galerija-05.webp', kategorija: 'skola', opis: { sr: 'Škola zdrave kičme', en: 'Healthy Spine School' } },
         { slika: '/slike/fizioterapija-galerija-06.webp', kategorija: 'terapije', opis: { sr: 'Soba za terapiju', en: 'A treatment room' } },

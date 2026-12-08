@@ -162,7 +162,7 @@ export const TimS = () => {
             <Kontejner className="soho-tim-glava">
                 <div>
                     <Oznaka>{t.pocetna.timNadnaslov}</Oznaka>
-                    <NaslovS nivo={2} tekst={T.timNaslov} />
+                    <NaslovS nivo={2} tekst={['frizer', 'berbernica', 'lepota'].includes(salon.delatnost) ? T.timNaslov : T.timNaslovOpste} />
                 </div>
                 <div className="soho-tim-tekst">
                     <p className="tekst-telo m-0">{t.tim.uvod}</p>

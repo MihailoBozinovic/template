@@ -5,7 +5,7 @@
 const TEKSTOVI = {
     sr: {
         brendoviNadnaslov: 'Brendovi',
-        brendoviUvod: 'Za boju, negu i styling koristimo isključivo proverene profesionalne linije — one kojima veruju vodeći saloni.',
+        brendoviUvod: 'Radimo isključivo sa proverenim profesionalnim brendovima — onima kojima veruju najbolji u poslu.',
         salonNaslov: 'Pogledajte salon iznutra, pre prvog dolaska',
         salonDugme: 'Galerija',
         timNaslov: 'Upoznajte tim',
@@ -17,7 +17,7 @@ const TEKSTOVI = {
         formaNaslov: 'Zatražite termin',
         formaUvod: 'Pošaljite zahtev kroz formu — javljamo se sa potvrdom termina tokom radnog vremena.',
         formaPozovite: 'Ili nas pozovite na',
-        formaOnline: 'Izbor frizera i slobodnog termina: online zakazivanje',
+        formaOnline: 'Izbor usluge i slobodnog termina: online zakazivanje',
         kontaktPodaci: 'Kontakt podaci:',
         datum: 'Željeni datum',
         vreme: 'Željeno vreme',
@@ -34,7 +34,7 @@ const TEKSTOVI = {
     },
     en: {
         brendoviNadnaslov: 'Brands',
-        brendoviUvod: 'For colour, care and styling we use only proven professional lines — the ones leading salons trust.',
+        brendoviUvod: 'We work only with proven professional brands — the ones the best in the business trust.',
         salonNaslov: 'Take a look inside the salon before your first visit',
         salonDugme: 'Gallery',
         timNaslov: 'Meet the team',
@@ -46,7 +46,7 @@ const TEKSTOVI = {
         formaNaslov: 'Request an appointment',
         formaUvod: 'Send a request through the form — we will get back to you with a confirmation during opening hours.',
         formaPozovite: 'Or call us at',
-        formaOnline: 'Choose a stylist and a free slot: online booking',
+        formaOnline: 'Choose a service and a free slot: online booking',
         kontaktPodaci: 'Contact details:',
         datum: 'Preferred date',
         vreme: 'Preferred time',
@@ -63,7 +63,7 @@ const TEKSTOVI = {
     },
     ru: {
         brendoviNadnaslov: 'Бренды',
-        brendoviUvod: 'Для окрашивания, ухода и укладки мы используем только проверенные профессиональные линии — те, которым доверяют ведущие салоны.',
+        brendoviUvod: 'Мы работаем только с проверенными профессиональными брендами — теми, которым доверяют лучшие в своём деле.',
         salonNaslov: 'Загляните в салон ещё до первого визита',
         salonDugme: 'Галерея',
         timNaslov: 'Познакомьтесь с командой',
@@ -75,7 +75,7 @@ const TEKSTOVI = {
         formaNaslov: 'Оставьте заявку',
         formaUvod: 'Отправьте заявку через форму — мы свяжемся с вами и подтвердим время в часы работы салона.',
         formaPozovite: 'Или позвоните нам:',
-        formaOnline: 'Выбор мастера и свободного времени: онлайн-запись',
+        formaOnline: 'Выбор услуги и свободного времени: онлайн-запись',
         kontaktPodaci: 'Контакты:',
         datum: 'Желаемая дата',
         vreme: 'Желаемое время',

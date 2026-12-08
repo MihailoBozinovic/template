@@ -42,18 +42,20 @@ export default function CasoviPocetna() {
                     {sledeci.map((x, i) => (
                         <Pojava as="li" key={x.kljuc} i={i % 3}>
                             <Link to={`${p('zakazivanje')}?cas=${encodeURIComponent(x.kljuc)}`}
-                                className="group flex h-full items-center gap-4 border p-4 transition-colors hover:border-ink/50"
+                                className="group flex h-full flex-col gap-3 border p-5 transition-colors hover:border-ink/50"
                                 style={{ borderColor: 'rgb(var(--c-linija) / .3)', borderRadius: 'var(--radius-kartica, 0px)' }}>
-                                <span className="w-24 shrink-0">
-                                    <span className="block text-2xl tabular-nums" style={{ fontFamily: 'var(--font-naslov)' }}>{x.vreme}</span>
-                                    <span className="nadnaslov block text-[11px] opacity-70">{dan(x.datum)}</span>
+                                <span className="flex items-baseline justify-between gap-3">
+                                    <span className="text-3xl tabular-nums leading-none" style={{ fontFamily: 'var(--font-naslov)' }}>{x.vreme}</span>
+                                    <span className="nadnaslov text-right text-[11px] opacity-70">{dan(x.datum)}</span>
                                 </span>
-                                <span className="min-w-0 flex-1">
-                                    <span className="block font-medium leading-snug">{tx(x.usluga.naziv)}</span>
-                                    <span className="mt-1 block text-sm opacity-70">{x.instruktor?.ime}</span>
-                                    <span className={cx('mt-1 block text-sm', x.slobodno <= 2 ? 'font-medium' : 'opacity-70')}>{x.slobodno === 1 ? c.poslednje : c.mesta(x.slobodno)}</span>
+                                <span className="block text-lg font-medium leading-snug">{tx(x.usluga.naziv)}</span>
+                                <span className="mt-auto flex items-end justify-between gap-3 text-sm">
+                                    <span className="min-w-0">
+                                        <span className="block opacity-70">{x.instruktor?.ime}</span>
+                                        <span className={cx('block', x.slobodno <= 2 ? 'font-medium' : 'opacity-70')}>{x.slobodno === 1 ? c.poslednje : c.mesta(x.slobodno)}</span>
+                                    </span>
+                                    <span className="cip shrink-0 !py-1.5 group-hover:border-ink">{c.prijaviSe}</span>
                                 </span>
-                                <span className="cip shrink-0 !py-1.5 group-hover:border-ink">{c.prijaviSe}</span>
                             </Link>
                         </Pojava>
                     ))}

@@ -122,6 +122,282 @@
       1920
     ]
   },
+  "/slike/fitness-galerija-01.webp": {
+    "w": 3648,
+    "h": 2736,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-galerija-02.webp": {
+    "w": 1200,
+    "h": 857,
+    "varijante": [
+      640
+    ]
+  },
+  "/slike/fitness-galerija-03.webp": {
+    "w": 2678,
+    "h": 3722,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-galerija-04.webp": {
+    "w": 3264,
+    "h": 2448,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-galerija-05.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-galerija-06.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-hero-1.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-hero-2.webp": {
+    "w": 3840,
+    "h": 2550,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-hero-3.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-kat-1.webp": {
+    "w": 3840,
+    "h": 2807,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-kat-2.webp": {
+    "w": 3840,
+    "h": 2550,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-kat-3.webp": {
+    "w": 3789,
+    "h": 2526,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-o-nama.webp": {
+    "w": 2048,
+    "h": 1365,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-tim-1.webp": {
+    "w": 3840,
+    "h": 2550,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-tim-2.webp": {
+    "w": 2857,
+    "h": 4000,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fitness-tim-3.webp": {
+    "w": 3840,
+    "h": 5775,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-galerija-01.webp": {
+    "w": 1536,
+    "h": 2048,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/fizioterapija-galerija-02.webp": {
+    "w": 2827,
+    "h": 2796,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-galerija-04.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-galerija-05.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-galerija-06.webp": {
+    "w": 2592,
+    "h": 3872,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-hero-1.webp": {
+    "w": 2400,
+    "h": 1811,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-hero-2.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-hero-3.webp": {
+    "w": 3000,
+    "h": 2380,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-kat-1.webp": {
+    "w": 2439,
+    "h": 1632,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-kat-2.webp": {
+    "w": 3840,
+    "h": 2880,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-kat-3.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-o-nama.webp": {
+    "w": 3840,
+    "h": 2880,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-tim-1.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-tim-2.webp": {
+    "w": 3840,
+    "h": 3221,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/fizioterapija-tim-3.webp": {
+    "w": 3746,
+    "h": 3746,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
   "/slike/folija.webp": {
     "w": 3840,
     "h": 2560,
@@ -249,6 +525,149 @@
     ]
   },
   "/slike/hero-3.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-galerija-01.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-galerija-02.webp": {
+    "w": 3000,
+    "h": 2000,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-galerija-03.webp": {
+    "w": 3648,
+    "h": 2736,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-galerija-04.webp": {
+    "w": 1920,
+    "h": 1280,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/joga-galerija-05.webp": {
+    "w": 3840,
+    "h": 2562,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-galerija-06.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-hero-1.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-hero-2.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-hero-3.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-kat-1.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-kat-2.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-kat-3.webp": {
+    "w": 3840,
+    "h": 2562,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-o-nama.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-tim-1.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-tim-2.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/joga-tim-3.webp": {
     "w": 3840,
     "h": 2560,
     "varijante": [
@@ -501,6 +920,149 @@
       1920
     ]
   },
+  "/slike/masaza-galerija-01.webp": {
+    "w": 2916,
+    "h": 3888,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-galerija-02.webp": {
+    "w": 3840,
+    "h": 2553,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-galerija-03.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-galerija-04.webp": {
+    "w": 2448,
+    "h": 3264,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-galerija-05.webp": {
+    "w": 3840,
+    "h": 2880,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-galerija-06.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-hero-1.webp": {
+    "w": 3840,
+    "h": 2563,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-hero-2.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-hero-3.webp": {
+    "w": 1920,
+    "h": 1280,
+    "varijante": [
+      640,
+      1280
+    ]
+  },
+  "/slike/masaza-kat-1.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-kat-2.webp": {
+    "w": 3840,
+    "h": 5760,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-kat-3.webp": {
+    "w": 3840,
+    "h": 3840,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-o-nama.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-tim-1.webp": {
+    "w": 2304,
+    "h": 3456,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-tim-2.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/masaza-tim-3.webp": {
+    "w": 3840,
+    "h": 2629,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
   "/slike/mehanicar.webp": {
     "w": 3840,
     "h": 2560,
@@ -672,6 +1234,15 @@
     ]
   },
   "/slike/pilates-o-nama.webp": {
+    "w": 3840,
+    "h": 2560,
+    "varijante": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/slike/pilates-tim-1.webp": {
     "w": 3840,
     "h": 2560,
     "varijante": [

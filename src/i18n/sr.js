@@ -79,7 +79,7 @@ export default {
     },
     casovi: {
         nadnaslov: 'Grupni časovi', naslov: 'Raspored časova',
-        uvod: 'Izaberite čas i prijavite se online — mesto je vaše čim salon potvrdi prijavu porukom.',
+        uvod: 'Izaberite čas i prijavite se online — mesto je vaše čim potvrdimo prijavu porukom.',
         grupni: 'Grupni čas', doOsoba: (n) => `do ${n} osoba`, instruktor: 'Instruktor', sala: 'Sala', trajanje: 'Trajanje', svi: 'Svi časovi',
         mesta: (n) => (n % 10 === 1 && n % 100 !== 11 ? `još ${n} mesto` : `još ${n} mesta`),
         pun: 'Popunjeno', poslednje: 'Poslednje mesto', prijaviSe: 'Prijavi se', listaCekanja: 'Lista čekanja',

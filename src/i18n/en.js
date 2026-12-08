@@ -79,7 +79,7 @@ export default {
     },
     casovi: {
         nadnaslov: 'Group classes', naslov: 'Class schedule',
-        uvod: 'Pick a class and sign up online — the spot is yours as soon as the studio confirms by message.',
+        uvod: 'Pick a class and sign up online — the spot is yours as soon as we confirm by message.',
         grupni: 'Group class', doOsoba: (n) => `up to ${n} people`, instruktor: 'Instructor', sala: 'Room', trajanje: 'Duration', svi: 'All classes',
         mesta: (n) => (n === 1 ? '1 spot left' : `${n} spots left`),
         pun: 'Full', poslednje: 'Last spot', prijaviSe: 'Sign up', listaCekanja: 'Waiting list',

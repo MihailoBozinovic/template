@@ -77,14 +77,90 @@ function godina(ii) {
 }
 
 /* ŠTA FALI. Upiti su poređani od najtačnijeg ka širem — uzima se prvi koji
- * da upotrebljivu fotografiju. */
+ * da upotrebljivu fotografiju.
+ *
+ * Za fitnes, jogu, masažu i fizioterapiju je prvi upit `intitle:"…"` — tačan
+ * naslov fotografije koja je unapred pregledana na Commonsu. Razlog: CC0 fond
+ * je pod opštim upitima pun vojnih, muzejskih i (pod „massage”, „ball”)
+ * eksplicitnih snimaka, a skripta uzima prvi nalaz koji prođe filter — ne
+ * najrelevantniji. Opšti upit posle njega je samo rezerva, i ono što stigne
+ * preko njega TREBA pogledati. `haswbstatement:P275=Q6938433` = CC0 u
+ * strukturiranim podacima Commonsa. */
+const T = (naslov) => `intitle:"${naslov}"`;
+const CC0 = 'haswbstatement:P275=Q6938433';
 const ZELJE = [
-    { ime: 'nokti-hero-3',          upiti: ['manicure', 'nail polish application', 'nail art'] },
-    { ime: 'nokti-o-nama',          upiti: ['nail salon', 'beauty salon interior', 'cosmetics studio'] },
-    { ime: 'kategorija-nega-nokti', upiti: ['manicure tools', 'nail care', 'hand cream'] },
-    { ime: 'lepota-o-nama',         upiti: ['hair salon interior', 'beauty parlour', 'salon reception'] },
-    { ime: 'pilates-galerija-06',   upiti: ['pilates studio', 'pilates reformer', 'fitness studio mat'] },
-    { ime: 'kategorija-procena',    upiti: ['stretching exercise', 'core exercise', 'posture training'] },
+    // fitnes
+    { ime: 'fitness-hero-1',        upiti: [T('Fitman'), `gym ${CC0}`] },
+    { ime: 'fitness-hero-2',        upiti: [T('Strength training (Unsplash)'), 'gym unsplash'] },
+    { ime: 'fitness-hero-3',        upiti: [T('Woman-g7bcff0094 1920'), 'workout unsplash'] },
+    { ime: 'fitness-o-nama',        upiti: [T('Fitness Center Equipment'), `fitness ${CC0}`] },
+    { ime: 'fitness-galerija-01',   upiti: [T('Les altères'), `dumbbell ${CC0}`] },
+    { ime: 'fitness-galerija-02',   upiti: [T('Ballistic training medicine ball throw'), 'medicine ball'] },
+    { ime: 'fitness-galerija-03',   upiti: [T('Weight benches'), `barbell ${CC0}`] },
+    { ime: 'fitness-galerija-04',   upiti: [T('Colorful barbells on a shelf'), `weights ${CC0}`] },
+    { ime: 'fitness-galerija-05',   upiti: [T('Dubai workout (Unsplash)'), 'training unsplash'] },
+    { ime: 'fitness-galerija-06',   upiti: [T('Confident Boxer (Unsplash)'), `boxing gloves ${CC0}`] },
+    { ime: 'fitness-kat-1',         upiti: [T('Kurzhanteln 2 x 15 kg 2v2'), `dumbbell ${CC0}`] },
+    { ime: 'fitness-kat-2',         upiti: [T('Female Athlete'), 'athlete unsplash'] },
+    { ime: 'fitness-kat-3',         upiti: [T('Medicine balls-1038438'), 'pixabay fitness'] },
+    { ime: 'fitness-tim-1',         upiti: [T('World Gym workout (Unsplash)')] },
+    { ime: 'fitness-tim-2',         upiti: [T('Gym Life (Unsplash)')] },
+    { ime: 'fitness-tim-3',         upiti: [T('The Ultimate Athlete (Unsplash)')] },
+    // joga
+    { ime: 'joga-hero-1',           upiti: [T('Yoga by the sea (Unsplash)'), 'yoga unsplash'] },
+    { ime: 'joga-hero-2',           upiti: [T('Yoga Uyuni Salt Flat (Unsplash)'), 'yoga unsplash'] },
+    { ime: 'joga-hero-3',           upiti: [T('Oceanside yoga (Unsplash)'), 'yoga unsplash'] },
+    { ime: 'joga-o-nama',           upiti: [T('POP House Meditaiton Center Thailand'), 'meditation unsplash'] },
+    { ime: 'joga-galerija-01',      upiti: [T('Pool meditation (Unsplash)'), 'meditation unsplash'] },
+    { ime: 'joga-galerija-02',      upiti: [T('Yoga CDMX DSC0821'), `yoga ${CC0}`] },
+    { ime: 'joga-galerija-03',      upiti: [T('Hatha Yoga, Halasana, Zhengzhou'), `yoga ${CC0}`] },
+    { ime: 'joga-galerija-04',      upiti: [T('Yoga-2176668 1920'), 'yoga pixabay'] },
+    { ime: 'joga-galerija-05',      upiti: [T('Halasana advanced variation Yoga Plough Pose'), 'asana yoga pose'] },
+    { ime: 'joga-galerija-06',      upiti: [T('Yoga sunrise. (Unsplash)'), 'meditation unsplash'] },
+    { ime: 'joga-kat-1',            upiti: [T('Patrick Hendry - Yoga Fog (Unsplash)'), 'yoga unsplash'] },
+    { ime: 'joga-kat-2',            upiti: [T('Woman yoga pose sunrise (Unsplash)'), 'yoga unsplash'] },
+    { ime: 'joga-kat-3',            upiti: [T('Relaxation and Yoga space at Kivunim'), 'yoga studio'] },
+    { ime: 'joga-tim-1',            upiti: [T('Closed eye smile (Unsplash)')] },
+    { ime: 'joga-tim-2',            upiti: [T('Smiling in a cornfield (Unsplash)')] },
+    { ime: 'joga-tim-3',            upiti: [T('Brunette woman portrait (Unsplash)')] },
+    // masaža
+    { ime: 'masaza-hero-1',         upiti: [T('MASAJE FACIAL')] },
+    { ime: 'masaza-hero-2',         upiti: [T('Shiatsu')] },
+    { ime: 'masaza-hero-3',         upiti: [T('Towel Hotel (249194351)')] },
+    { ime: 'masaza-o-nama',         upiti: [T('Fjällastugan sauna with heater'), `sauna ${CC0}`] },
+    { ime: 'masaza-galerija-01',    upiti: [T('Scented candle candlelight'), 'candles unsplash'] },
+    { ime: 'masaza-galerija-02',    upiti: [T('Inner Flame (Unsplash)'), 'aromatherapy'] },
+    { ime: 'masaza-galerija-03',    upiti: [T('Mixed stones (Unsplash)'), 'stones unsplash'] },
+    { ime: 'masaza-galerija-04',    upiti: [T('Reed diffuser'), 'aromatherapy'] },
+    { ime: 'masaza-galerija-05',    upiti: [T('Heat Storage Sauna Stove'), `sauna ${CC0}`] },
+    { ime: 'masaza-galerija-06',    upiti: [T('Sweet scent of lavender (Unsplash)'), 'lavender unsplash'] },
+    { ime: 'masaza-kat-1',          upiti: [T('Stone in hand (Unsplash)'), 'stones unsplash'] },
+    { ime: 'masaza-kat-2',          upiti: [T('Herbal tea for relaxation')] },
+    { ime: 'masaza-kat-3',          upiti: [T('Candle in candle holder (Unsplash)'), 'candles unsplash'] },
+    { ime: 'masaza-tim-1',          upiti: [T('Smiling woman pink shirt')] },
+    { ime: 'masaza-tim-2',          upiti: [T('Confident Eye Contact (Unsplash)')] },
+    { ime: 'masaza-tim-3',          upiti: [T('Man with crossed arms (Unsplash)')] },
+    // fizioterapija
+    { ime: 'fizioterapija-hero-1',      upiti: [`${T('Kinesio taping')} -neck`] },
+    { ime: 'fizioterapija-hero-2',      upiti: [T('Stretching before a run (Unsplash)'), 'stretching unsplash'] },
+    { ime: 'fizioterapija-hero-3',      upiti: [T('Dumbell aerobics')] },
+    { ime: 'fizioterapija-o-nama',      upiti: [T('Physical Therapy Teaching Lab at CU Anschutz')] },
+    { ime: 'fizioterapija-galerija-01', upiti: [T('Kinesio taping on neck')] },
+    { ime: 'fizioterapija-galerija-02', upiti: [T('Half ab ball or BOSU Ball')] },
+    { ime: 'fizioterapija-galerija-03', upiti: [T('Stretching yoga exercise')] },
+    { ime: 'fizioterapija-galerija-04', upiti: [T('Maintaining a healthy lifestyle')] },
+    { ime: 'fizioterapija-galerija-05', upiti: [T('Exercise equipment (rubber ball, light-weight dumbbells, jump rope)')] },
+    { ime: 'fizioterapija-galerija-06', upiti: [T('Woman with kettlebell')] },
+    { ime: 'fizioterapija-kat-1',       upiti: [T('Pair of 8kg dumbbells (Unsplash)')] },
+    { ime: 'fizioterapija-kat-2',       upiti: [T('Slam ball with black rubber exterior')] },
+    { ime: 'fizioterapija-kat-3',       upiti: [T('Indoor physical exercise')] },
+    { ime: 'fizioterapija-tim-1',       upiti: [T('Gray-haired man portrait (Unsplash)')] },
+    { ime: 'fizioterapija-tim-2',       upiti: [T('Seated woman with blonde hair-3177506')] },
+    { ime: 'fizioterapija-tim-3',       upiti: [T('Always smile (Unsplash)')] },
+    // pilates tim
+    { ime: 'pilates-tim-1',         upiti: [T('Smiling Over Her Shoulder (Unsplash)')] },
+    { ime: 'pilates-tim-2',         upiti: [T('Man vanguard glasses outdoors (Unsplash)')] },
+    { ime: 'pilates-tim-3',         upiti: [T('Woman in hat smiling on couch (Unsplash)')] },
 ];
 
 const spavaj = (ms) => new Promise((r) => setTimeout(r, ms));
